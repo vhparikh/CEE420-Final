@@ -1,0 +1,17 @@
+{
+  "osm_edges_raw_undirected": 21910,
+  "osm_edges_not_bike_legal": 10291,
+  "edges": 11619,
+  "nodes": 9760,
+  "lts_source_counts": {
+    "osm_inferred": 5328,
+    "dvrpc": 4441,
+    "osm_path_trail_rule": 1850
+  },
+  "lts_counts": {
+    "1": 8571,
+    "2": 925,
+    "3": 908,
+    "4": 1215
+  }
+}

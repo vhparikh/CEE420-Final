@@ -1,0 +1,239 @@
+# Illustrative planning-level unit costs for the Princeton Bike Network Optimizer.
+#
+# !! ILLUSTRATIVE ONLY: these are NOT municipal construction estimates or bid prices. !!
+# The optimizer's primary budget unit is LENGTH (km upgraded). Use this file only for the
+# optional "illustrative dollar" mode. Full derivation, source table and caveats:
+# docs/COSTS.md
+#
+# Unit conventions
+#   per_km on-street types : 2025 USD per CENTERLINE km of street, treatment applied to
+#                            BOTH sides / both directions (a typical two-way street).
+#   shared_use_path        : 2025 USD per km of ONE 10-ft two-way asphalt path.
+#   per_intersection       : 2025 USD per intersection / crossing location.
+#   low    = construction items only, best case (e.g. installed with resurfacing, no
+#            removal of existing markings, width already available).
+#   medium = typical case: items + partial re-layout + 25% allowance for mobilization,
+#            traffic control (MPT) and contingency.
+#   high   = full re-layout / premium materials (e.g. green paint) + 40% allowance, or the
+#            upper end of current published planning ranges, whichever governs.
+#   ALL values EXCLUDE: design/engineering (add ~30% per NJDOT TA guidance, see
+#   optional_multipliers), right-of-way, utility relocation, major drainage, resurfacing
+#   and long-term maintenance.
+
+reference_year: 2025
+currency: USD
+inflation_note: >-
+  Older figures were brought to 2025 dollars with the FHWA National Highway Construction
+  Cost Index (NHCCI; official quarterly series retrieved from data.transportation.gov
+  resource r94d-n4f9; annual mean of 4 quarters, 2003Q1 = 1.0). NHCCI 2012 = 1.6016,
+  2017 = 1.6745, 2022 = 2.6014, 2024 = 3.2369, 2025 = 3.2254, giving factors to 2025 of
+  2.014 (2012), 1.926 (2017), 1.240 (2022), 0.996 (2024). Because NHCCI is dominated by
+  heavy highway items (grading, bridges, concrete) and rose far faster than general prices
+  in 2021-2023, BLS CPI-U (CPIAUCNS, annual average; 2025 = mean of the 11 published months)
+  factors are also reported as a lower-bound check: 1.402 (2012), 1.313 (2017),
+  1.100 (2022), 1.026 (2024). NJDOT Transportation Alternatives 2024 unit costs (the
+  edition in force during 2025) are used without adjustment (NHCCI 2024->2025 = 0.996).
+  Sources whose dollar year is not stated (VDOT web page) are used at face value.
+
+units:
+  per_km: "2025 USD per centerline km, both sides/directions (SUP: per km of path)"
+  per_intersection: "2025 USD per intersection or crossing location"
+  km_per_mile: 1.609344
+
+# Optional add-ons that the dollar mode MAY apply on top of the values below.
+optional_multipliers:
+  design_engineering: 0.30   # NJDOT TA 2024/2026 guidance: ~30% of construction cost
+  escalation_per_year_after_concept: 0.05  # NJDOT TA guidance (if >1 yr to construction)
+
+interventions:
+
+  painted_bike_lane:
+    label: "Conventional painted bike lane (striping + symbols + signs)"
+    unit: per_km
+    low: 22000
+    medium: 65000
+    high: 200000
+    sources: [njdot_ta_2024, mndot_d1_2019, princeton_bmp_2017, vdot_treatments, bushell_2013]
+    notes: >-
+      Low = NJDOT TA 2024 bottom-up: two 4-in thermoplastic lines at $2.50/LF ($16,404/km),
+      ~26 bike symbols at $150, ~7 signs at ~$300 (=$22.4k/km); matches MnDOT 2019
+      ($16.8k-23.9k/km NHCCI-adjusted) and Princeton BMP 2017 ($21.5k-31.6k/km). Medium =
+      low items + green conflict markings (4 x 200 SF at $15/SF) + removal of one existing
+      line (~$5.50/LF, San Antonio 2022 unit price CPI-adjusted) + 25% allowance (~$65.6k);
+      consistent with VDOT low end ($52.8k/km) and Bushell 2013 median ($78k CPI /
+      $112k NHCCI per km). High = VDOT upper end ($198.8k/km, includes continuous green
+      paint in conflict areas); Bushell 2013 average is $167k/km (NHCCI).
+
+  buffered_bike_lane:
+    label: "Buffered bike lane (painted buffer, no vertical elements)"
+    unit: per_km
+    low: 40000
+    medium: 110000
+    high: 250000
+    sources: [njdot_ta_2024, mndot_d1_2019, princeton_bmp_2017, vdot_treatments]
+    notes: >-
+      Low = painted-lane items + two buffer lines ($16,404/km) + buffer hatching
+      (~656 LF/km per MnDOT quantity) at NJ $2.50/LF (=$40.4k/km). MnDOT 2019 gives
+      $20.3k-29.9k/km and Princeton BMP 2017 $24.6k-36.1k/km (cheaper paint, 2017 bids).
+      Medium = low items + green conflict markings + removal of two existing lines (buffers
+      almost always require shifting lane lines) + 25% (=$110.7k). High sits between VDOT
+      upper end ($198.8k/km) and the Princeton BMP green-paint buffered lane
+      ($240k CPI / $352k NHCCI per km).
+
+  separated_bike_lane_flexpost:
+    label: "Separated/protected bike lane, quick-build (buffer + flexible delineator posts)"
+    unit: per_km
+    low: 60000
+    medium: 130000
+    high: 400000
+    sources: [njdot_ta_2024, mndot_d1_2019, princeton_bmp_2017, vdot_treatments, san_antonio_2025]
+    notes: >-
+      Low = buffered low ($40.4k) + ~328 posts (20-ft spacing, both sides) at MnDOT 2017
+      tube-delineator bid price $27.83 x 1.926 (=$17.6k) => ~$58k; MnDOT range is
+      $29.9k-43.1k/km (NHCCI). Medium = buffered medium items + posts + 25% (~$133k);
+      matches Princeton BMP separated lane ($67.7k CPI / $99.3k NHCCI per km) and VDOT low
+      end ($133.6k/km, parking-protected). High = Princeton BMP green-paint separated lane
+      ($415k/km NHCCI). San Antonio 2025 quick-build PBL is far higher (~$1.0M/km excl.
+      seal coat) because it prices $2,000 signs every 200 ft, parking stops and
+      $3,000/100 ft delineators; treated as an outlier, not used for the range.
+
+  separated_bike_lane_curb:
+    label: "Separated/protected bike lane, permanent (concrete curb/median or raised)"
+    unit: per_km
+    low: 500000
+    medium: 1600000
+    high: 3200000
+    sources: [vdot_treatments, mndot_d1_2019, san_antonio_2025]
+    notes: >-
+      Low = VDOT upper end for median-separated lanes ($472k/km; curb island in existing
+      pavement, minimal drainage work). Medium = MnDOT 2019 curb-separated low range
+      ($1.18M/km in 2017$) CPI-adjusted ($1.55M/km). High = MnDOT high range NHCCI-adjusted
+      ($3.23M/km; sidewalk-level one-way paths both sides incl. sidewalk relocation, ADA
+      ramps, 40% contingency), corroborated by San Antonio 2025 full-build protected
+      ($2.4M-2.7M/km) and raised ($2.9M-3.3M/km) lanes excl. seal coat. Drainage/utility
+      conflicts on Princeton streets could push real projects above this.
+
+  shared_use_path:
+    label: "Off-street shared-use path, 10-ft asphalt (one two-way path)"
+    unit: per_km
+    low: 300000
+    medium: 500000
+    high: 1500000
+    sources: [njdot_ta_2024, njdot_ta_2026, mndot_d1_2019, bushell_2013, princeton_bmp_2017, princeton_cherry_hill_sup, san_antonio_2025]
+    notes: >-
+      Medium = NJDOT TA unit cost $150/LF for 10-ft asphalt on DGA base, unchanged in the
+      2024 and 2026 editions ($492k/km). Low = MnDOT 2019 low range NHCCI-adjusted
+      ($299k/km) / Bushell 2013 paved multi-use trail median ($227k CPI / $327k NHCCI).
+      High = local evidence: Princeton's Cherry Hill Rd path extension (Foulet Dr to
+      Crestview Dr, ~485 m measured on OSM) received a $750,000 NJDOT FY2023 Bikeway grant
+      alone (>= $1.55M/km before local share); press reports a ~$1.5M contract
+      (unverified). San Antonio 2025 12-ft concrete path is $1.28M-1.45M/km; Princeton BMP
+      2017 is $472k-693k/km. Excludes ROW, retaining walls, bridges, utility relocation.
+
+  bicycle_boulevard:
+    label: "Bicycle boulevard / neighborhood greenway (signs, sharrows, traffic calming)"
+    unit: per_km
+    low: 15000
+    medium: 80000
+    high: 370000
+    sources: [njdot_ta_2024, njdot_ta_2026, bushell_2013, princeton_bmp_2017, san_antonio_2025]
+    notes: >-
+      Low = NJ bike-route signing ($3,000/mile => $1.9k/km) + ~26 sharrows at $300 + two
+      speed humps at $2,500 (NJ TA 2026) => $14.7k; Bushell signed route median
+      $23.7k-34.1k/km. Medium = signs + sharrows + 4 speed humps/tables at $10,000
+      (NJ TA 2024) + 2 neckdowns at $8,000, + 25% => $82k. High = medium items + one mini
+      roundabout ($45,000, NJ TA 2026) + one diagonal diverter ($150,000) + one RRFB pair
+      ($20,000), + 40% => $371k; San Antonio 2025 quick-build boulevard ~$313k/km (NHCCI,
+      excl. seal coat). No national per-mile bicycle-boulevard figure was verified.
+
+  advisory_bike_lane:
+    label: "Advisory bike lanes (dashed lines, centerline removed; cf. Armour Road)"
+    unit: per_km
+    low: 22000
+    medium: 75000
+    high: 105000
+    sources: [njdot_ta_2024, san_antonio_2025]
+    notes: >-
+      DERIVED - no published per-mile advisory-lane cost was found, and no cost figure for
+      Princeton's Armour Road advisory lanes is public. Low = applied after resurfacing (no
+      centerline to remove): two dashed lines priced conservatively as continuous 4-in
+      thermoplastic at $2.50/LF + ~26 symbols + ~7 signs (=$22.4k). Medium = low + removal
+      of a double-yellow centerline (2 x 3,281 LF at ~$5.50/LF; San Antonio 2022 removal
+      price CPI-adjusted) + 25% => $73k. High = medium items + extra signage (10 signs) +
+      green conflict markings at 4 points + 40% => $103k. Requires FHWA experimentation /
+      interim-approval process in practice; not costed.
+
+  # Per-intersection crossing treatment (applied to intersections/crossings, not length).
+  crossing_treatment:
+    label: "Intersection / crossing treatment (per location)"
+    unit: per_intersection
+    low: 6000
+    medium: 23000
+    high: 200000
+    sources: [njdot_ta_2024, njdot_ta_2026, bushell_2013, vdot_treatments]
+    notes: >-
+      Low = two high-visibility (continental, thermoplastic) crossings at $3,000 each
+      (NJ TA 2024/2026); Bushell 2013 high-visibility crosswalk median $4.3k CPI / $6.2k
+      NHCCI per crosswalk. Medium = solar RRFB pair, one per side ($20,000, NJ TA 2024 and
+      2026) + one continental crosswalk ($3,000); VDOT average RRFB $22,250; Bushell 2013
+      RRFB median $19.9k CPI / $28.5k NHCCI. High = pedestrian hybrid beacon (HAWK) with
+      overhead signals ($200,000 NJ TA 2026; $170,000 in the 2024 edition); VDOT $230k-265k;
+      Bushell 2013 PHB median $72k CPI / $104k NHCCI (older, simpler installations).
+
+# Optional finer-grained point treatments (per location), for scenario detail.
+intersection_items:
+  high_visibility_crosswalk_thermo: {cost: 3000, unit: each, sources: [njdot_ta_2024, njdot_ta_2026]}
+  rrfb_pair_solar: {cost: 20000, unit: each, sources: [njdot_ta_2024, njdot_ta_2026]}
+  pedestrian_hybrid_beacon: {low: 170000, high: 200000, unit: each, sources: [njdot_ta_2024, njdot_ta_2026]}
+  bicycle_detection_video_pair: {cost: 30000, unit: each, sources: [njdot_ta_2024, njdot_ta_2026]}
+  bike_signal_retrofit_existing_signal:
+    cost: 65000
+    unit: each
+    sources: [njdot_ta_2024]
+    notes: >-
+      ANALOG, not a published bike-signal figure: NJ TA "add pedestrian signal heads and
+      push buttons to an existing signal" ($35,000) + video detector pair ($30,000).
+      Treat as unverified for bicycle signals.
+  new_traffic_signal_small: {low: 275000, high: 400000, unit: each, sources: [njdot_ta_2024, njdot_ta_2026]}
+  speed_hump: {low: 2500, high: 10000, unit: each, sources: [njdot_ta_2026, njdot_ta_2024]}
+  curb_extension_simple: {low: 8000, high: 9500, unit: each, sources: [njdot_ta_2024, njdot_ta_2026]}
+  raised_crosswalk: {cost: 10000, unit: each, sources: [njdot_ta_2024, njdot_ta_2026]}
+
+sources:
+  njdot_ta_2024: >-
+    NJDOT Transportation Alternatives Program, "2024 Cost Estimate Guidelines and
+    Recommendations for Pedestrian, Bicycle and Traffic Calming Projects" (Design Treatment
+    Typical Costs, revised 2024). https://www.saferoutesnj.org/wp-content/uploads/2024/11/Design-Treatment-Typical-Costs-revised-2024.pdf
+  njdot_ta_2026: >-
+    NJDOT Transportation Alternatives Program, "2026 Cost Estimate Guidelines and
+    Recommendations..." (revised Aug 2026). https://www.saferoutesnj.org/wp-content/uploads/TA-Design-Treatment-Typical-Costs-Guidelines-Revised-August-2026.pdf
+  bushell_2013: >-
+    Bushell, Poole, Rodriguez, Zegeer (2013), "Costs for Pedestrian and Bicyclist
+    Infrastructure Improvements" - Summary of Study table (2012 USD), UNC HSRC for FHWA.
+    https://www.pedbikeinfo.org/downloads/Countermeasure_Costs_Summary_Oct2013.pdf
+  mndot_d1_2019: >-
+    MnDOT District 1 Bicycle Plan (March 2019), planning-level cost estimates, pp. 24-26
+    and appendix (2017 statewide average bid prices, 2017 USD).
+    https://www.dot.state.mn.us/bike/documents/planning-research/district-1-bicycle-plan.pdf
+  princeton_bmp_2017: >-
+    Princeton Bicycle Mobility Plan (2017), Table 6.2 "Order-of-Magnitude Costs" (per lane
+    mile), printed p. 90 (PDF p. 98); dollar year not stated (assumed 2017). Local copy:
+    data/raw/princeton_bicycle_mobility_plan_2017.pdf
+  vdot_treatments: >-
+    Virginia DOT, "Bicycle and pedestrian treatments" web page (last updated Oct 9, 2026;
+    dollar year not stated). https://www.vdot.virginia.gov/doing-business/technical-guidance-and-support/transportation-and-mobility-planning/bicycle-and-pedestrian-accommodations/bicycle-and-pedestrian-treatments/
+  san_antonio_2025: >-
+    City of San Antonio Bike Network Plan, Appendix F: Cost Estimation Report (RS&H, 2025),
+    based on CoSA 2022 Unit Price List / TxDOT prices (2022 USD).
+    https://www.sa.gov/files/assets/main/v/1/transportation/documents/san-antonio-bike-plan-2025/appendix-f-cost-estimation.pdf
+  princeton_cherry_hill_sup: >-
+    NJDOT FY2023 Bikeway Grant Awards (Princeton, Cherry Hill Road Shared Use Pathway,
+    $750,000) https://www.nj.gov/transportation/contribute/business/localaid/documents/FY23BikewayGrants.pdf ;
+    Town Topics, Jan 4 2023 (segment Foulet Dr to Crestview Dr) https://www.towntopics.com/?p=67184 ;
+    length ~485 m measured by us on data/raw/osm_network.graphml.
+  nhcci: >-
+    FHWA National Highway Construction Cost Index, quarterly series via U.S. DOT open data
+    (resource r94d-n4f9), retrieved 2026-11-30.
+  cpi_u: >-
+    BLS CPI-U, all items, U.S. city average, not seasonally adjusted (CPIAUCNS) via FRED,
+    retrieved 2026-11-30.

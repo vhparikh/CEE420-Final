@@ -1,0 +1,13 @@
+# Study area definition
+place_query: "Princeton, Mercer County, New Jersey, USA"
+# Projected CRS used for all distance calculations (UTM zone 18N, metres)
+projected_crs: "EPSG:32618"
+# Routing network extends this far beyond the municipal boundary so that routes
+# which briefly leave Princeton are not artificially cut off.
+routing_buffer_m: 1500
+# Only segments that intersect the municipal boundary (plus this small tolerance)
+# are eligible for hypothetical investment.
+investment_buffer_m: 50
+# Overpass mirror (main overpass-api.de instance resets connections from our host)
+overpass_url: "https://maps.mail.ru/osm/tools/overpass/api"
+dvrpc_rest: "https://arcgis.dvrpc.org/portal/rest/services/transportation"
