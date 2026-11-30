@@ -48,6 +48,10 @@ export class ApiError extends Error {
 }
 
 export async function api(path, { method = 'GET', body, signal } = {}) {
+  if (window.PBO_STATIC) {
+    const { staticApi } = await import('./static-api.js');
+    return staticApi(path, { method, body });
+  }
   let res;
   try {
     res = await fetch(path, {

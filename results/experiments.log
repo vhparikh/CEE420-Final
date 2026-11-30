@@ -1,0 +1,110 @@
+[02:22:43] E1 baseline
+[02:22:44] E3 synthetic optimality study
+[02:23:42] E3 done: {'n_instances': 492, 'n_seeds_used': 75, 'path_greedy': {'pct_optimal': 99.59349593495935, 'mean_ratio': 0.9983911370302859, 'p5_ratio': 1.0, 'min_ratio': 0.5720757825370675}, 'milp': {'pct_optimal': 100.0, 'mean_ratio': 1.0, 'p5_ratio': 1.0, 'min_ratio': 1.0}, 'myopic_greedy': {'pct_optimal': 93.69918699186992, 'mean_ratio': 0.966503672558573, 'p5_ratio': 0.704255523412099, 'min_ratio': 0.0}, 'shortest_gap': {'pct_optimal': 72.76422764227642, 'mean_ratio': 0.8611819910738131, 'p5_ratio': 0.23645729294410656, 'min_ratio': 0.0}}
+[02:23:47] E2 km all_destinations budget=0.25: path_greedy=0.789, milp=0.789, master_plan=0.683, shortest_gap=0.724, random=0.703, myopic_greedy=0.746
+[02:23:59] E2 km all_destinations budget=0.5: path_greedy=0.811, milp=0.811, master_plan=0.683, shortest_gap=0.724, random=0.703, myopic_greedy=0.767
+[02:25:00] E2 km all_destinations budget=1.0: path_greedy=0.834, milp=0.834, master_plan=0.683, shortest_gap=0.746, random=0.703, myopic_greedy=0.789
+[02:25:51] E2 km all_destinations budget=1.5: path_greedy=0.880, milp=0.880, master_plan=0.683, shortest_gap=0.767, random=0.703, myopic_greedy=0.789
+[02:26:18] E2 km all_destinations budget=2.0: path_greedy=0.903, milp=0.903, master_plan=0.683, shortest_gap=0.768, random=0.724, myopic_greedy=0.789
+[02:26:22] E2 km all_destinations budget=3.0: path_greedy=0.927, milp=0.927, master_plan=0.683, shortest_gap=0.768, random=0.724, myopic_greedy=0.789
+[02:26:25] E2 km all_destinations budget=4.0: path_greedy=0.927, milp=0.927, master_plan=0.683, shortest_gap=0.768, random=0.746, myopic_greedy=0.789
+[02:26:28] E2 km all_destinations budget=6.0: path_greedy=0.927, milp=0.927, master_plan=0.683, shortest_gap=0.790, random=0.767, myopic_greedy=0.789
+[02:26:38] E2 km residential_access budget=0.25: path_greedy=0.739, milp=0.739, master_plan=0.634, shortest_gap=0.668, random=0.646, myopic_greedy=0.721
+[02:27:04] E2 km residential_access budget=0.5: path_greedy=0.758, milp=0.767, master_plan=0.647, shortest_gap=0.679, random=0.651, myopic_greedy=0.749
+[02:28:05] E2 km residential_access budget=1.0: path_greedy=0.805, milp=0.805, master_plan=0.647, shortest_gap=0.689, random=0.658, myopic_greedy=0.783
+[02:29:08] E2 km residential_access budget=1.5: path_greedy=0.827, milp=0.829, master_plan=0.647, shortest_gap=0.736, random=0.664, myopic_greedy=0.793
+[02:30:11] E2 km residential_access budget=2.0: path_greedy=0.866, milp=0.866, master_plan=0.647, shortest_gap=0.740, random=0.674, myopic_greedy=0.801
+[02:31:14] E2 km residential_access budget=3.0: path_greedy=0.899, milp=0.899, master_plan=0.647, shortest_gap=0.740, random=0.695, myopic_greedy=0.808
+[02:32:18] E2 km residential_access budget=4.0: path_greedy=0.912, milp=0.914, master_plan=0.646, shortest_gap=0.742, random=0.710, myopic_greedy=0.810
+[02:33:23] E2 km residential_access budget=6.0: path_greedy=0.941, milp=0.941, master_plan=0.647, shortest_gap=0.742, random=0.740, myopic_greedy=0.810
+[02:33:24] E2 km schools budget=0.25: path_greedy=0.793, master_plan=0.676, shortest_gap=0.691, random=0.680, myopic_greedy=0.781
+[02:33:24] E2 km schools budget=0.5: path_greedy=0.817, master_plan=0.690, shortest_gap=0.704, random=0.686, myopic_greedy=0.797
+[02:33:26] E2 km schools budget=1.0: path_greedy=0.864, master_plan=0.690, shortest_gap=0.704, random=0.691, myopic_greedy=0.813
+[02:33:27] E2 km schools budget=1.5: path_greedy=0.895, master_plan=0.690, shortest_gap=0.790, random=0.698, myopic_greedy=0.834
+[02:33:29] E2 km schools budget=2.0: path_greedy=0.908, master_plan=0.690, shortest_gap=0.793, random=0.704, myopic_greedy=0.841
+[02:33:31] E2 km schools budget=3.0: path_greedy=0.948, master_plan=0.690, shortest_gap=0.794, random=0.718, myopic_greedy=0.844
+[02:33:33] E2 km schools budget=4.0: path_greedy=0.969, master_plan=0.688, shortest_gap=0.796, random=0.756, myopic_greedy=0.846
+[02:33:36] E2 km schools budget=6.0: path_greedy=0.977, master_plan=0.690, shortest_gap=0.796, random=0.799, myopic_greedy=0.846
+[02:33:37] E2 km essential_services budget=0.25: path_greedy=0.757, master_plan=0.629, shortest_gap=0.663, random=0.632, myopic_greedy=0.724
+[02:33:37] E2 km essential_services budget=0.5: path_greedy=0.789, master_plan=0.642, shortest_gap=0.675, random=0.636, myopic_greedy=0.760
+[02:33:39] E2 km essential_services budget=1.0: path_greedy=0.820, master_plan=0.642, shortest_gap=0.675, random=0.647, myopic_greedy=0.775
+[02:33:40] E2 km essential_services budget=1.5: path_greedy=0.864, master_plan=0.642, shortest_gap=0.732, random=0.651, myopic_greedy=0.789
+[02:33:43] E2 km essential_services budget=2.0: path_greedy=0.903, master_plan=0.642, shortest_gap=0.736, random=0.662, myopic_greedy=0.798
+[02:33:45] E2 km essential_services budget=3.0: path_greedy=0.946, master_plan=0.642, shortest_gap=0.737, random=0.680, myopic_greedy=0.805
+[02:33:48] E2 km essential_services budget=4.0: path_greedy=0.960, master_plan=0.641, shortest_gap=0.738, random=0.704, myopic_greedy=0.807
+[02:33:50] E2 km essential_services budget=6.0: path_greedy=0.977, master_plan=0.642, shortest_gap=0.738, random=0.742, myopic_greedy=0.807
+[02:33:56] E2 usd_medium all_destinations budget=50000: path_greedy=0.746, milp=0.746, master_plan=0.662, shortest_gap=0.703, random=0.662, myopic_greedy=0.724
+[02:34:03] E2 usd_medium all_destinations budget=100000: path_greedy=0.789, milp=0.789, master_plan=0.662, shortest_gap=0.703, random=0.662, myopic_greedy=0.767
+[02:35:05] E2 usd_medium all_destinations budget=200000: path_greedy=0.834, milp=0.834, master_plan=0.683, shortest_gap=0.724, random=0.683, myopic_greedy=0.789
+[02:36:07] E2 usd_medium all_destinations budget=300000: path_greedy=0.880, milp=0.880, master_plan=0.683, shortest_gap=0.724, random=0.703, myopic_greedy=0.789
+[02:36:09] E2 usd_medium all_destinations budget=500000: path_greedy=0.927, milp=0.927, master_plan=0.683, shortest_gap=0.746, random=0.724, myopic_greedy=0.789
+[02:36:13] E2 usd_medium all_destinations budget=750000: path_greedy=0.927, milp=0.927, master_plan=0.683, shortest_gap=0.768, random=0.746, myopic_greedy=0.789
+[02:36:16] E2 usd_medium all_destinations budget=1000000: path_greedy=0.927, milp=0.927, master_plan=0.683, shortest_gap=0.768, random=0.767, myopic_greedy=0.789
+[02:36:20] E2 usd_medium all_destinations budget=1500000: path_greedy=0.927, milp=0.927, master_plan=0.683, shortest_gap=0.834, random=0.811, myopic_greedy=0.789
+[02:36:24] E2 usd_medium all_destinations budget=2000000: path_greedy=0.927, milp=0.927, master_plan=0.724, shortest_gap=0.834, random=0.834, myopic_greedy=0.789
+[02:36:42] E2 usd_medium residential_access budget=50000: path_greedy=0.710, milp=0.710, master_plan=0.621, shortest_gap=0.663, random=0.632, myopic_greedy=0.705
+[02:37:21] E2 usd_medium residential_access budget=100000: path_greedy=0.741, milp=0.743, master_plan=0.621, shortest_gap=0.663, random=0.640, myopic_greedy=0.738
+[02:38:23] E2 usd_medium residential_access budget=200000: path_greedy=0.798, milp=0.809, master_plan=0.630, shortest_gap=0.711, random=0.654, myopic_greedy=0.789
+[02:39:26] E2 usd_medium residential_access budget=300000: path_greedy=0.830, milp=0.830, master_plan=0.634, shortest_gap=0.714, random=0.661, myopic_greedy=0.800
+[02:40:29] E2 usd_medium residential_access budget=500000: path_greedy=0.883, milp=0.883, master_plan=0.634, shortest_gap=0.715, random=0.693, myopic_greedy=0.810
+[02:41:33] E2 usd_medium residential_access budget=750000: path_greedy=0.928, milp=0.928, master_plan=0.634, shortest_gap=0.742, random=0.724, myopic_greedy=0.810
+[02:42:38] E2 usd_medium residential_access budget=1000000: path_greedy=0.944, milp=0.944, master_plan=0.638, shortest_gap=0.742, random=0.745, myopic_greedy=0.810
+[02:42:44] E2 usd_medium residential_access budget=1500000: path_greedy=0.945, milp=0.945, master_plan=0.650, shortest_gap=0.806, random=0.789, myopic_greedy=0.810
+[02:42:50] E2 usd_medium residential_access budget=2000000: path_greedy=0.945, milp=0.945, master_plan=0.681, shortest_gap=0.828, random=0.824, myopic_greedy=0.810
+[02:42:51] E2 usd_medium schools budget=50000: path_greedy=0.788, master_plan=0.672, shortest_gap=0.698, random=0.679, myopic_greedy=0.783
+[02:42:51] E2 usd_medium schools budget=100000: path_greedy=0.837, master_plan=0.672, shortest_gap=0.698, random=0.684, myopic_greedy=0.799
+[02:42:53] E2 usd_medium schools budget=200000: path_greedy=0.887, master_plan=0.672, shortest_gap=0.785, random=0.695, myopic_greedy=0.825
+[02:42:54] E2 usd_medium schools budget=300000: path_greedy=0.910, master_plan=0.676, shortest_gap=0.789, random=0.702, myopic_greedy=0.835
+[02:42:56] E2 usd_medium schools budget=500000: path_greedy=0.949, master_plan=0.676, shortest_gap=0.789, random=0.737, myopic_greedy=0.846
+[02:42:59] E2 usd_medium schools budget=750000: path_greedy=0.975, master_plan=0.676, shortest_gap=0.796, random=0.790, myopic_greedy=0.846
+[02:43:02] E2 usd_medium schools budget=1000000: path_greedy=0.981, master_plan=0.680, shortest_gap=0.796, random=0.804, myopic_greedy=0.846
+[02:43:05] E2 usd_medium schools budget=1500000: path_greedy=0.982, master_plan=0.693, shortest_gap=0.831, random=0.831, myopic_greedy=0.846
+[02:43:09] E2 usd_medium schools budget=2000000: path_greedy=0.982, master_plan=0.707, shortest_gap=0.853, random=0.849, myopic_greedy=0.846
+[02:43:09] E2 usd_medium essential_services budget=50000: path_greedy=0.709, master_plan=0.606, shortest_gap=0.648, random=0.617, myopic_greedy=0.704
+[02:43:10] E2 usd_medium essential_services budget=100000: path_greedy=0.759, master_plan=0.606, shortest_gap=0.649, random=0.627, myopic_greedy=0.757
+[02:43:11] E2 usd_medium essential_services budget=200000: path_greedy=0.834, master_plan=0.625, shortest_gap=0.707, random=0.645, myopic_greedy=0.787
+[02:43:13] E2 usd_medium essential_services budget=300000: path_greedy=0.872, master_plan=0.629, shortest_gap=0.710, random=0.653, myopic_greedy=0.796
+[02:43:16] E2 usd_medium essential_services budget=500000: path_greedy=0.932, master_plan=0.629, shortest_gap=0.710, random=0.683, myopic_greedy=0.807
+[02:43:18] E2 usd_medium essential_services budget=750000: path_greedy=0.972, master_plan=0.629, shortest_gap=0.738, random=0.724, myopic_greedy=0.807
+[02:43:21] E2 usd_medium essential_services budget=1000000: path_greedy=0.980, master_plan=0.633, shortest_gap=0.738, random=0.750, myopic_greedy=0.807
+[02:43:24] E2 usd_medium essential_services budget=1500000: path_greedy=0.982, master_plan=0.645, shortest_gap=0.815, random=0.795, myopic_greedy=0.807
+[02:43:28] E2 usd_medium essential_services budget=2000000: path_greedy=0.982, master_plan=0.678, shortest_gap=0.837, random=0.833, myopic_greedy=0.807
+[02:43:28] E4 sensitivity
+[02:43:29] E4 base|km: 0.662 -> 0.903 (26 corridors)
+[02:43:29] E4 base|usd_medium: 0.662 -> 0.927 (24 corridors)
+[02:43:30] E4 access_radius_0|km: 0.394 -> 0.811 (35 corridors)
+[02:43:30] E4 access_radius_0|usd_medium: 0.394 -> 0.834 (35 corridors)
+[02:43:31] E4 access_radius_100|km: 0.623 -> 0.880 (33 corridors)
+[02:43:31] E4 access_radius_100|usd_medium: 0.623 -> 0.903 (28 corridors)
+[02:43:33] E4 access_radius_250|km: 0.662 -> 0.903 (26 corridors)
+[02:43:33] E4 access_radius_250|usd_medium: 0.662 -> 0.927 (24 corridors)
+[02:43:34] E4 lts_threshold_1|km: 0.134 -> 0.767 (32 corridors)
+[02:43:35] E4 lts_threshold_1|usd_medium: 0.134 -> 0.789 (32 corridors)
+[02:43:35] E4 lts_threshold_3|km: 0.746 -> 0.927 (15 corridors)
+[02:43:35] E4 lts_threshold_3|usd_medium: 0.746 -> 0.927 (9 corridors)
+[02:43:35] E4 inferred_lts_plus1|km: 0.662 -> 0.903 (26 corridors)
+[02:43:35] E4 inferred_lts_plus1|usd_medium: 0.662 -> 0.927 (24 corridors)
+[02:43:35] E4 no_inferred_service_roads|km: 0.561 -> 0.836 (6 corridors)
+[02:43:35] E4 no_inferred_service_roads|usd_medium: 0.561 -> 0.836 (6 corridors)
+[02:43:36] E4 no_parks|km: 0.703 -> 1.000 (25 corridors)
+[02:43:36] E4 no_parks|usd_medium: 0.703 -> 1.000 (22 corridors)
+[02:43:36] E4 cost_low|usd_medium: 0.662 -> 0.927 (20 corridors)
+[02:43:36] E4 cost_high|usd_medium: 0.662 -> 0.789 (11 corridors)
+[02:43:37] E4 protected_curb|usd_medium: 0.662 -> 0.789 (15 corridors)
+[02:43:37] E5 fairness / objective comparison
+[02:43:39] E6 crash overlay (supplementary)
+[02:43:39] all experiments done in 1257s
+figures -> /home/user/CEE420-Final/results/figures
+  wrote fig01_existing_network
+  wrote fig02_lts_map
+  wrote fig03_low_stress_islands
+  wrote fig04_destinations
+  wrote fig05_recommended_improvements
+  wrote fig06_before_after_islands
+  wrote fig13_plan_vs_optimizer
+  wrote fig07_connectivity_vs_budget
+  wrote fig08_strategy_comparison_500k
+  wrote fig09_access_by_category
+  wrote fig10_fairness_objectives
+  wrote fig11_sensitivity
+  wrote fig12_optimality_validation

@@ -47,7 +47,7 @@ plt.rcParams.update({
 
 def _save(fig, name, source=SOURCE):
     if source:
-        fig.text(0.01, 0.005, source, fontsize=7, color=TEXT2, ha="left", va="bottom")
+        fig.text(0.01, -0.035, source, fontsize=7, color=TEXT2, ha="left", va="top")
     fig.savefig(FIG / f"{name}.png")
     fig.savefig(FIG / f"{name}.pdf")
     plt.close(fig)
@@ -293,7 +293,12 @@ def fig_curves(c: Ctx):
                 lambda v, _: f"${v/1e6:.1f}M" if v >= 1e6 else f"${v/1e3:.0f}k"))
         ax.set_ylim(max(0, 100 * base - 10), 100)
     axes[0].set_ylabel("Destination pairs connected by\nlow-stress routes (%)")
-    axes[0].legend(loc="lower right", fontsize=8.5)
+    h, l = axes[0].get_legend_handles_labels()
+    order = [l.index(x) for x in [STRAT_LABEL["path_greedy"], "Exact MILP (check)", STRAT_LABEL["myopic_greedy"],
+                                  STRAT_LABEL["shortest_gap"], STRAT_LABEL["random"], STRAT_LABEL["master_plan"]]
+             if x in l]
+    fig.legend([h[i] for i in order], [l[i] for i in order], loc="lower center", ncol=3, fontsize=9,
+               bbox_to_anchor=(0.5, -0.12))
     fig.suptitle("Connectivity gained per unit of investment, by strategy", x=0.01, ha="left", fontsize=14,
                  weight="bold")
     _save(fig, "fig07_connectivity_vs_budget")
@@ -341,10 +346,15 @@ def fig_category(c: Ctx):
         ax.text(100 * after[k] + 1, yi, f"{100*after[k]:.0f}%", va="center", fontsize=8.5, color=TEXT)
     ax.set_yticks(y, [destmod.CATEGORIES[k] for k in cats])
     ax.set_xlabel("Residents with a low-stress connection to at least one destination of the type (%)")
-    ax.set_xlim(60, 102)
+    lo = min(min(before.values()), min(plan.values())) * 100
+    ax.set_xlim(max(0, lo - 6), 100)
     ax.legend(loc="lower left", fontsize=8.5)
     ax.grid(axis="y", visible=False)
     ax.set_title("Access by destination type")
+    ax.text(0, 1.01, "Nearly identical across types: one large low-stress island contains at least one destination of "
+                     "every type,\nso access depends mainly on which island residents live in.", transform=ax.transAxes,
+            fontsize=8.5, color=TEXT2, va="bottom")
+    ax.title.set_position((0, 1.12))
     _save(fig, "fig09_access_by_category")
 
 
@@ -373,18 +383,16 @@ def fig_fairness(c: Ctx):
     ax.grid(False)
     ax.set_title("Each objective wins on its own metric", fontsize=11.5)
     ax2 = axes[1]
-    r = rows.set_index("objective")
-    y = np.arange(len(r))[::-1]
-    ax2.barh(y, r.residents_newly_with_essential_access, color=SERIES[0], height=0.6,
-             label="All residents newly connected")
-    ax2.barh(y, r.underserved_residents_newly_connected, color=SERIES[1], height=0.6,
-             label="...of whom currently underserved")
+    r = rows.set_index("objective").loc[M.index]
+    y = np.arange(len(r))
+    ax2.barh(y, r.residents_newly_with_essential_access, color=SERIES[0], height=0.6)
     for yi, (k, rr) in zip(y, r.iterrows()):
         ax2.text(rr.residents_newly_with_essential_access + 60, yi, f"{rr.residents_newly_with_essential_access:,.0f}",
-                 va="center", fontsize=8.5)
-    ax2.set_yticks(y, [short[k] for k in r.index], fontsize=9)
-    ax2.set_xlabel("Residents gaining low-stress access to an essential service")
-    ax2.legend(loc="lower right", fontsize=8)
+                 va="center", fontsize=9)
+    ax2.set_ylim(len(r) - 0.5, -0.5)  # same row order as the heatmap
+    ax2.set_yticks(y, [""] * len(y))
+    ax2.set_xlim(0, r.residents_newly_with_essential_access.max() * 1.18)
+    ax2.set_xlabel("Residents newly given a low-stress connection\nto an essential service (all previously underserved)")
     ax2.grid(axis="y", visible=False)
     ax2.set_title("Who benefits ($500k, medium costs)", fontsize=11.5)
     fig.suptitle("Different definitions of 'accessibility' produce different portfolios", x=0.01, ha="left",

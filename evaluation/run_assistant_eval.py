@@ -33,7 +33,7 @@ OUT = ROOT / "evaluation" / "results"
 OUT.mkdir(parents=True, exist_ok=True)
 
 NUM_RE = re.compile(
-    r"(?P<dollar>\$\s?(?P<dnum>\d[\d,]*(?:\.\d+)?)\s?(?P<dsuf>[kKmM](?:illion)?)?)"
+    r"(?P<dollar>\$\s?(?P<dnum>\d[\d,]*(?:\.\d+)?)\s?(?P<dsuf>[kK]\b|[mM](?:illion)?\b)?)"
     r"|(?P<pct>(?P<pnum>\d+(?:\.\d+)?)\s?(?:%|percent|percentage points|pp|points|pts))"
     r"|(?P<km>(?P<knum>\d+(?:\.\d+)?)\s?km)")
 

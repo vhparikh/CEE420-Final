@@ -18,7 +18,53 @@ assistant that runs the same analysis engine.
 
 ## Headline findings
 <!-- HEADLINE:START -->
-See [results/RESULTS.md](results/RESULTS.md) (generated from the experiment outputs).
+All numbers come from `results/RESULTS.md`, which is generated from `results/experiments.json`. The default
+settings are LTS ≤ 2, a 150 m last-block allowance, and illustrative medium unit costs.
+
+**Fragmentation today**
+- Princeton's low-stress network is split into **377 islands**; the largest holds 51% of low-stress length.
+- **66.2%** of pairs among 81 key destinations are connected by low-stress routes. Without the last-block
+  allowance the figure is 39.4%, and with a 1.5× detour cap it is 48.4%.
+- About 21% of residents have no school, grocery, health, library, civic or rail destination in their
+  low-stress island.
+
+**Optimizer vs. baselines at $500k**
+- **Optimizer:** 92.7% of destination pairs connected (+26.5 points), using 3.6 km of upgrades.
+
+| Strategy at $500k | Gain in destination pairs connected |
+|---|---|
+| Optimizer | +26.5 points |
+| Single-corridor greedy | +12.7 points |
+| Shortest gaps first | +8.4 points |
+| Random (median of 100 trials) | +6.2 points |
+| 2017 Bicycle Mobility Plan alignments | +2.0 points |
+
+- The single-corridor greedy stalls at 78.9% at any budget. It cannot see corridors that only pay off together.
+
+**Optimality check**
+- Exact integer programming finds the same value as the optimizer on the primary metric at all 17 tested budgets
+  (proven optimal in 14; the others stopped at the 60 s limit). On the residents metric it beats the greedy by up
+  to 1.2 points.
+- On 492 synthetic networks, the optimizer is exactly optimal 99.6% of the time.
+
+**Trade-off: trip length**
+- When low-stress routes must also be short (detour ≤ 1.5×), the gap largely closes. At $500k the optimizer
+  reaches 59.3% against 57.6% for the 2017 plan, and at 2 km the plan is ahead (59.5% vs 57.3%).
+- The optimizer links islands; the plan builds direct corridors such as Nassau Street. Both goals matter.
+
+**Robust recommendations**
+- These streets are selected in at least 2/3 of the sensitivity variants: **Bunn Drive, Mount Lucas Road,
+  Stuart Road, Nassau Street and Witherspoon Street crossings, Rosedale Road, Great Road, Pretty Brook Road**.
+- Check for recent work first: a Mount Lucas Road sidepath was paved in 2026.
+
+**Fairness**
+- The objective changes who benefits. At the same $500k, optimizing equal-weight destination pairs gives 1,858
+  more residents low-stress access to an essential service. Optimizing for currently underserved residents gives
+  4,805.
+
+**AI assistant evaluation**
+- 16/16 questions passed and 0 of 122 numbers were ungrounded.
+- An earlier run had one arithmetic slip, which led to a fix; it is documented in `evaluation/results/`.
 <!-- HEADLINE:END -->
 
 ## Repository map
@@ -29,6 +75,7 @@ See [results/RESULTS.md](results/RESULTS.md) (generated from the experiment outp
 | `scripts/data_audit.py` | Data-audit statistics (`docs/DATA_AUDIT_TABLES.md`) and the audit map |
 | `scripts/run_experiments.py` | All experiments, then figures: `results/experiments.json`, `results/tables/`, `results/figures/` |
 | `scripts/make_results_summary.py` | Writes `results/RESULTS.md` from the computed results |
+| `scripts/build_static_demo.py` | Precomputes about 1,650 scenarios into `demo/`, a static, server-free copy of the dashboard |
 | `src/pbo/` | The analysis package: `network`, `lts`, `destinations`, `accessibility`, `candidates`, `optimize`, `master_plan`, `scenario`, `experiments`, `figures`, `assistant`, `synthetic` |
 | `app/` | Dashboard: FastAPI backend (`server.py`) and MapLibre front end (`static/`) |
 | `evaluation/` | AI-assistant question set, evaluation harness and results |
@@ -89,7 +136,14 @@ python -m pytest -q
 uvicorn app.server:app --port 8000
 ```
 
-9. Optional: enable the AI assistant. Copy `.env.example` to `.env` and set `ANTHROPIC_API_KEY`, then run the
+9. Optional: rebuild the static demo (`demo/`), which can be served by any static host and needs no server or
+   API key:
+
+```bash
+python scripts/build_static_demo.py
+```
+
+10. Optional: enable the AI assistant. Copy `.env.example` to `.env` and set `ANTHROPIC_API_KEY`, then run the
    assistant evaluation, which calls the Claude API:
 
 ```bash

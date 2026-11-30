@@ -116,6 +116,19 @@ L += md_table(pd.DataFrame([{"#": i + 1, "Street": p["street"], "Extent": p["ext
                              "Loss if removed (pp)": f"{p['leave_one_out_gain_pp']:.2f}"}
                             for i, p in enumerate(h["projects"])])) + [""]
 
+# Cross-check against facilities reported built or under way 2024-2026 (docs/LOCAL_CONTEXT.md)
+RECENT = {"Mount Lucas Road": "sidepath extension paved by May 2026",
+          "North Harrison Street": "interim buffered lanes Clearview-Terhune (Oct 2025)",
+          "Harrison Street": "N. Harrison interim buffered lanes (Oct 2025); S. Harrison has none",
+          "Armour Road": "advisory bike lanes (spring 2026)", "Cherry Hill Road": "shared-use path (2025-26)",
+          "Washington Road": "University green lanes with delineators (Sept 2024)",
+          "Witherspoon Street": "Phase II/III streetscape (sharrows only)",
+          "Hamilton Avenue": "bikeway grant application 2025, project on hold"}
+hits = [(p["street"], RECENT[p["street"]]) for p in h["projects"] if p["street"] in RECENT]
+if hits:
+    L += ["**Check before acting:** recommended streets with recent or ongoing municipal work that the data may not "
+          "reflect: " + "; ".join(f"{s_} ({w})" for s_, w in dict(hits).items()) + ".", ""]
+
 sens = ex["sensitivity"]
 L += ["## 5. Sensitivity and robustness", ""]
 v = pd.DataFrame(sens["variants"].values())
@@ -137,9 +150,10 @@ fr = pd.DataFrame(fa["rows"])
 L += md_table(pd.DataFrame({
     "Objective": fr.label, "km": fr.km.map(lambda x: f"{x:.2f}"),
     "Residents newly with essential access": fr.residents_newly_with_essential_access.map(lambda x: f"{x:,.0f}"),
-    "of whom underserved": fr.underserved_residents_newly_connected.map(lambda x: f"{x:,.0f}"),
     "Dest. pairs": fr.eval_all_destinations.map(pct), "Residents->all": fr.eval_residential_access.map(pct),
     "Residents->essential": fr.eval_essential_services.map(pct), "Residents->schools": fr.eval_schools.map(pct)})) + [""]
+L += ["Everyone newly connected to an essential service was, by definition, previously underserved (no essential "
+      "service in their low-stress island).", ""]
 L += [f"Baseline share of residents with low-stress access to an essential service: "
       f"{pct(fa['baseline_essential_access_share'])}.", ""]
 
