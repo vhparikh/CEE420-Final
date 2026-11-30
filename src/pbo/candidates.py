@@ -30,7 +30,9 @@ INTERVENTION_LABEL = {
     "buffered_bike_lane": "Buffered bike lane",
     "protected_bike_lane": "Protected (separated) bike lane",
     "shared_use_path": "Shared-use path / sidepath",
+    "crossing": "Crossing improvement / short connector",
 }
+SHORT_CONNECTOR_M = 40.0
 
 
 def unit_costs(protected_variant: str = "flexpost") -> dict:
@@ -50,8 +52,17 @@ def eligible_edges(edges: pd.DataFrame, threshold: int = 2, min_share_in_princet
 
 
 def build_corridors(edges: pd.DataFrame, access_nodes: set, threshold: int = 2,
-                    protected_variant: str = "flexpost") -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Return (corridors, corridor_edges)."""
+                    protected_variant: str = "flexpost", nodes: pd.DataFrame | None = None
+                    ) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Return (corridors, corridor_edges).
+
+    Corridors shorter than SHORT_CONNECTOR_M are short hops across or along a busy road
+    between two low-stress streets; they are treated as crossing improvements and, in
+    dollar budgets, carry the crossing-treatment unit cost on top of their length cost.
+    """
+    crossing_cost = config.load("costs")["interventions"]["crossing_treatment"]
+    node_in = (dict(zip(nodes["node"], nodes["in_princeton"])) if nodes is not None else {})
+    degree = Counter(list(edges.u) + list(edges.v))
     elig = eligible_edges(edges, threshold)
     low = edges[edges.lts <= threshold]
     low_nodes = set(low.u) | set(low.v)
@@ -127,8 +138,18 @@ def build_corridors(edges: pd.DataFrame, access_nodes: set, threshold: int = 2,
         cross = []
         for n in ends[:2]:
             others = [nm for nm, _ in node_names[n].most_common() if nm != street]
-            cross.append(others[0] if others else "dead end / town line")
+            if others:
+                cross.append(others[0])
+            elif degree[n] <= 1:
+                cross.append("dead end")
+            elif node_in and not node_in.get(n, True):
+                cross.append("town line")
+            else:
+                cross.append("mid-block")
         mix = sub.groupby("intervention").length_m.sum().sort_values(ascending=False)
+        is_crossing = sub.length_m.sum() < SHORT_CONNECTOR_M
+        main_itv = "crossing" if is_crossing else mix.index[0]
+        extra = {s: (float(crossing_cost[s]) if is_crossing else 0.0) for s in ("low", "medium", "high")}
         rows.append({
             "corridor_id": cid,
             "street": street,
@@ -138,12 +159,13 @@ def build_corridors(edges: pd.DataFrame, access_nodes: set, threshold: int = 2,
             "length_m": float(sub.length_m.sum()),
             "existing_lts_max": int(sub.lts.max()),
             "existing_lts_mean": float(np.average(sub.lts, weights=sub.length_m)),
-            "intervention": mix.index[0],
-            "intervention_mix": "; ".join(f"{INTERVENTION_LABEL[i]} {v/1000:.2f} km" for i, v in mix.items()),
+            "intervention": main_itv,
+            "intervention_mix": ("Crossing treatment + " if is_crossing else "") +
+                                "; ".join(f"{INTERVENTION_LABEL[i]} {v/1000:.2f} km" for i, v in mix.items()),
             "post_lts": int(sub.post_lts.max()),
-            "cost_low": float(sub.cost_low.sum()),
-            "cost_medium": float(sub.cost_medium.sum()),
-            "cost_high": float(sub.cost_high.sum()),
+            "cost_low": float(sub.cost_low.sum()) + extra["low"],
+            "cost_medium": float(sub.cost_medium.sum()) + extra["medium"],
+            "cost_high": float(sub.cost_high.sum()) + extra["high"],
             "speed_mph_max": float(sub.speed_mph.max()),
             "lanes_dir_max": float(sub.lanes_dir.max()),
             "lts_sources": ",".join(sorted(set(sub.lts_source))),
@@ -152,8 +174,13 @@ def build_corridors(edges: pd.DataFrame, access_nodes: set, threshold: int = 2,
         for eid in chain:
             ce.append({"corridor_id": cid, "eid": int(eid)})
     corridors = pd.DataFrame(rows)
-    corridors["label"] = corridors.apply(
-        lambda r: f"{r.street} ({r.from_street} to {r.to_street})", axis=1)
+    def _label(r):
+        if r.intervention == "crossing":
+            other = r.from_street if r.from_street not in ("dead end", "town line", "mid-block") else r.to_street
+            return f"{r.street} crossing/connector near {other}"
+        return f"{r.street} ({r.from_street} to {r.to_street})"
+
+    corridors["label"] = corridors.apply(_label, axis=1)
     corridor_edges = pd.DataFrame(ce).merge(
         elig[["eid", "intervention", "post_lts", "length_m", "cost_low", "cost_medium", "cost_high"]], on="eid")
     return corridors, corridor_edges
@@ -167,7 +194,7 @@ def build(save: bool = True, threshold: int = 2, access_radius_m: float = 150.0)
     model = accessibility.AccessModel(edges, dest, origins, lts_threshold=threshold, nodes=nodes,
                                       access_radius_m=access_radius_m)
     access_nodes = set(model.node_ids[model.dest_idx])
-    corridors, cedges = build_corridors(edges, access_nodes, threshold)
+    corridors, cedges = build_corridors(edges, access_nodes, threshold, nodes=nodes)
     if save:
         corridors.to_csv(config.PROCESSED_DIR / "corridors.csv", index=False)
         cedges.to_csv(config.PROCESSED_DIR / "corridor_edges.csv", index=False)

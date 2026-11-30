@@ -156,7 +156,9 @@ def conflate_dvrpc(edges: gpd.GeoDataFrame, dvrpc: gpd.GeoDataFrame, buffer_m: f
     length (or of the DVRPC link, for long OSM edges), and the two are roughly parallel
     (|cos angle| >= 0.7). Returns one row per matched OSM edge.
     """
-    roads = edges[edges.hw.isin(ROAD_TYPES)][["eid", "geometry"]].copy()
+    # Service roads (parking aisles, frontage drives) often run parallel to arterials and
+    # would wrongly inherit the arterial's LTS; they keep the OSM-based inference instead.
+    roads = edges[edges.hw.isin(ROAD_TYPES - {"service"})][["eid", "geometry"]].copy()
     roads["edge_len"] = roads.length
     buf = roads.copy()
     buf["geometry"] = roads.buffer(buffer_m, cap_style="flat")
