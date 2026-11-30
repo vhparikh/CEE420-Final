@@ -25,10 +25,10 @@ assistant that runs the same analysis engine.
 ## Quick start: run the dashboard on your laptop
 The processed data are committed, so nothing needs to be downloaded. Python 3.11 or newer is required.
 
-1. Clone the repository and switch to the project branch:
+1. Clone the repository:
 
 ```bash
-git clone https://github.com/vhparikh/CEE420-Final.git && cd CEE420-Final && git checkout claude/focused-brahmagupta-geny6v
+git clone https://github.com/vhparikh/CEE420-Final.git && cd CEE420-Final
 ```
 
 2. Create a virtual environment and install the dependencies:
