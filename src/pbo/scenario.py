@@ -146,6 +146,7 @@ class ScenarioEngine:
             eids = ce[ce.corridor_id.isin(res.selected)].eid.tolist()
             before = m.summary(threshold=thr)
             after = m.summary(eids, threshold=thr)
+            island_merge, corridor_island = self._island_keys(m, thr, eids, ce, res.selected)
             sid = hashlib.sha1(json.dumps(p, sort_keys=True, default=str).encode()).hexdigest()[:10]
             out = {
                 "scenario_id": sid,
@@ -162,6 +163,8 @@ class ScenarioEngine:
                              for s in ("low", "medium", "high")} if res.selected else {"low": 0, "medium": 0, "high": 0},
                 "n_selected": len(res.selected),
                 "selected": res.selected,
+                "island_merge": island_merge,
+                "corridor_island": corridor_island,
                 "solver_info": res.info if p["strategy"] != "random" else
                 {k: v for k, v in res.info.items() if k != "values"},
                 "runtime_s": time.time() - t0,
@@ -179,6 +182,31 @@ class ScenarioEngine:
                 self.history.append({"version": self.version, "scenario_id": sid, "params": p, "source": source,
                                      "value": res.value})
             return out
+
+    @staticmethod
+    def _island_keys(m, thr, eids, ce, selected):
+        """For the map's 'after upgrades' view: key of the merged island for every
+        baseline island that merges with another, and for every selected corridor.
+        Keys: 'a<label>' = merged island, 'b<comp>' = unchanged baseline island."""
+        mask0 = m.low_stress_mask(threshold=thr)
+        b = m.components(mask0)
+        a = m.components(m.low_stress_mask(eids, threshold=thr))
+        cb, ca = b[m.eu[mask0]], a[m.eu[mask0]]
+        groups = {}
+        for x, y in zip(cb.tolist(), ca.tolist()):
+            groups.setdefault(y, set()).add(x)
+        merge = {}
+        for y, xs in groups.items():
+            if len(xs) > 1:
+                for x in xs:
+                    merge[str(x)] = f"a{y}"
+        corr = {}
+        first = ce[ce.corridor_id.isin(selected)].drop_duplicates("corridor_id")
+        for cid, eid in zip(first.corridor_id, first.eid):
+            y = int(a[m.eu[m.eid_pos[eid]]])
+            xs = groups.get(y, set())
+            corr[cid] = f"a{y}" if len(xs) > 1 or not xs else f"b{next(iter(xs))}"
+        return merge, corr
 
     def _warnings(self, p, res):
         w = []
@@ -301,7 +329,7 @@ class ScenarioEngine:
         if budgets is None:
             hi = 6.0 if p["budget_unit"] == "km" else {"usd_low": 1.0e6, "usd_medium": 2.0e6,
                                                          "usd_high": 5.0e6}[p["budget_unit"]]
-            budgets = [float(x) for x in np.round(np.linspace(0, hi, 25), 3)]
+            budgets = [float(x) for x in np.round(np.linspace(0, hi, 16), 3)]
         res = {"budgets": budgets, "budget_unit": p["budget_unit"], "baseline": pr.baseline, "series": {}}
         for s in strategies:
             vals = []
@@ -337,6 +365,8 @@ class ScenarioEngine:
 
     # ----------------------------------------------------------------- lookups
     def segment(self, eid: int) -> dict:
+        if self.current is None:
+            self.run({}, source="default")
         e = self.edges[self.edges.eid == int(eid)]
         if e.empty:
             raise ValueError(f"no segment with id {eid}")

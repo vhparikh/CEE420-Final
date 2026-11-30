@@ -1,0 +1,53 @@
+# AI usage log
+
+The course requires an accurate account of AI use. This log separates what AI tools produced from what the
+students verified. **Entries under "Student verification" are left for Diya and Vatsal to fill in.** Do not mark
+anything verified unless you have checked it yourselves.
+
+## Tools
+- **ChatGPT:** brainstorming and drafting the proposal (per the proposal's AI note).
+- **Claude (claude.ai):** checking data sources, gathering supporting evidence, editing the proposal.
+- **Claude Code (coding agent, Anthropic Claude models, cloud session on 2026-11-30):** implemented the
+  repository end to end, with several parallel sub-agents for research and front-end work.
+- **Claude API (`claude-opus-5-5`):** powers the in-app planning assistant at run time.
+
+## What the coding agent produced (2026-11-30)
+| Area | Agent output | Files |
+|---|---|---|
+| Data acquisition | Download scripts; switched to an Overpass mirror and TIGER `POP20` when the default endpoints failed | `scripts/download_data.py` |
+| Data audit | Audit statistics, maps and narrative | `scripts/data_audit.py`, `docs/DATA_AUDIT*.md` |
+| Related work | Review of DVRPC LINK and the literature, with novelty claims bounded | `docs/RELATED_WORK.md` |
+| LTS method | Read DVRPC's code; transcribed the rule table; verified it against the published data (3,730/3,730 links) | `docs/LTS_METHODOLOGY_DVRPC.md`, `src/pbo/lts.py` |
+| Local context | Checked the six problem-statement claims against news, minutes and plans | `docs/LOCAL_CONTEXT.md` |
+| Costs | Unit-cost research and inflation adjustment | `config/costs.yaml`, `docs/COSTS.md` |
+| 2017 plan | Extracted 132 proposals and vectorised and georeferenced the plan maps | `data/reference/master_plan_2017_*` |
+| Analysis code | Network conflation, destinations, metrics, candidates, optimiser (greedy and MILP), baselines, experiments, figures | `src/pbo/*.py` |
+| App | FastAPI backend, MapLibre front end, Claude tool-calling assistant | `app/`, `src/pbo/assistant.py` |
+| Tests and evaluation | Unit and integration tests; 16-question assistant evaluation | `tests/`, `evaluation/` |
+
+### Problems the agent found and fixed (worth understanding before presenting)
+- **Truncated download.** DVRPC REST offset paging silently returned 1,998 of 5,831 links. Downloads now page by object id.
+- **Wrong LTS from conflation:**
+  - DVRPC trail links were being matched onto parallel roads.
+  - Parking or frontage service roads were inheriting arterial LTS.
+  
+  Both are now excluded from matching.
+- **Boolean bug.** A boolean column read back from GeoPackage as the string "False" made every road look residential.
+- **Knapsack failure.** The ratio greedy could spend a tight budget on a cheap spur and miss a better link. A
+  safeguard was added, with a regression test.
+- **Snapping artefacts.** Destinations snapped onto 10 m driveway stubs. The last-block allowance now prefers
+  substantial islands.
+
+## Claims that need human verification before the report
+1. The six local-context verdicts in `docs/LOCAL_CONTEXT.md`, especially claim 1 (Harrison St), which the agent
+   could **not** verify. It found sharrows rather than bike lanes.
+2. The spot-checked LTS of recommended corridors against Street View or field visits (e.g. Bunn Drive, Great
+   Road, Mount Lucas Road).
+3. The 2017 plan extraction: compare a sample of rows in `master_plan_2017_proposals.csv` with Map 7 and Map 8.
+4. The cost sources cited in `docs/COSTS.md`.
+5. Whether any recommended project is already built or under way.
+
+## Student verification (to be completed by Diya Hundiwala and Vatsal Parikh)
+| Item | Verified by | Date | Notes |
+|---|---|---|---|
+| | | | |

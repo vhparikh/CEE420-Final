@@ -37,9 +37,13 @@ class Objective:
     kind: str = "dd"
     dest_weights: dict = field(default_factory=lambda: {c: 1.0 for c in destmod.CATEGORIES})
     label: str = "All destination pairs"
+    # OD only: residents whose *baseline* low-stress island contains no essential
+    # destination get this weight multiplier (equity-oriented objective).
+    underserved_factor: float = 1.0
 
     def to_dict(self):
-        return {"kind": self.kind, "dest_weights": self.dest_weights, "label": self.label}
+        return {"kind": self.kind, "dest_weights": self.dest_weights, "label": self.label,
+                "underserved_factor": self.underserved_factor}
 
 
 PRESET_OBJECTIVES = {
@@ -47,6 +51,9 @@ PRESET_OBJECTIVES = {
     "schools": Objective("od", {"school": 1.0}, "Residents -> schools"),
     "essential_services": Objective("od", {c: 1.0 for c in destmod.ESSENTIAL}, "Residents -> essential services"),
     "residential_access": Objective("od", {c: 1.0 for c in destmod.CATEGORIES}, "Residents -> all destinations"),
+    "underserved_essential": Objective("od", {c: 1.0 for c in destmod.ESSENTIAL},
+                                       "Residents -> essential services, currently underserved residents weighted 3x",
+                                       underserved_factor=3.0),
     "essential_pairs": Objective("dd", {**{c: 0.5 for c in destmod.CATEGORIES}, **{c: 2.0 for c in destmod.ESSENTIAL}},
                                  "Destination pairs, essential services weighted 4x"),
 }
@@ -152,8 +159,23 @@ class AccessModel:
         if obj.kind == "dd":
             total = (w.sum() ** 2 - (w ** 2).sum()) / 2
             return wd, wd, total, float((w ** 2).sum())
-        wo = np.bincount(self.orig_idx, weights=self.pop, minlength=self.n)
-        return wo, wd, float(self.pop.sum() * w.sum()), 0.0
+        pop = self.origin_weights(obj)
+        wo = np.bincount(self.orig_idx, weights=pop, minlength=self.n)
+        return wo, wd, float(pop.sum() * w.sum()), 0.0
+
+    def underserved_mask(self) -> np.ndarray:
+        """Origins whose baseline low-stress island contains no essential destination."""
+        if getattr(self, "_underserved", None) is None:
+            labels = self.components(self.low_stress_mask())
+            ess = np.isin(self.dest.category.values, destmod.ESSENTIAL)
+            comps = set(labels[self.dest_idx[ess]])
+            self._underserved = ~np.isin(labels[self.orig_idx], list(comps))
+        return self._underserved
+
+    def origin_weights(self, obj: Objective) -> np.ndarray:
+        if obj.underserved_factor == 1.0:
+            return self.pop
+        return self.pop * np.where(self.underserved_mask(), obj.underserved_factor, 1.0)
 
     def metric_from_labels(self, labels: np.ndarray, obj: Objective) -> float:
         wo, wd, total, self_term = self.node_weights(obj)

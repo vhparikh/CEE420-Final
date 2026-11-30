@@ -398,7 +398,7 @@ def _create(client, **kw):
         raise
 
 
-def chat(messages: list[dict], E, model: str = MODEL, effort: str = "medium") -> dict:
+def chat(messages: list[dict], E, model: str = MODEL, effort: str = "medium", return_trace: bool = False) -> dict:
     """Run one assistant turn (possibly several tool rounds).
 
     ``messages`` is the plain-text history [{role, content}] from the UI; returns
@@ -414,7 +414,7 @@ def chat(messages: list[dict], E, model: str = MODEL, effort: str = "medium") ->
     hist = hist[-20:]
     while hist and hist[0]["role"] != "user":
         hist.pop(0)
-    calls, changed = [], False
+    calls, changed, trace = [], False, []
     t0 = time.time()
     resp = None
     for _ in range(MAX_TOOL_ROUNDS):
@@ -441,6 +441,7 @@ def chat(messages: list[dict], E, model: str = MODEL, effort: str = "medium") ->
                 out, ch = execute_tool(u.name, u.input, E)
                 changed |= ch
                 calls.append({"name": u.name, "input": u.input, "ok": True})
+                trace.append({"name": u.name, "output": out})
                 results.append({"type": "tool_result", "tool_use_id": u.id,
                                 "content": json.dumps(out, default=str)[:30000]})
             except Exception as exc:  # report to the model, let it recover
@@ -451,5 +452,8 @@ def chat(messages: list[dict], E, model: str = MODEL, effort: str = "medium") ->
     text = "\n\n".join(b.text for b in resp.content if b.type == "text").strip() if resp else ""
     if resp is not None and resp.stop_reason == "tool_use":
         text = (text + "\n\n(I stopped after several tool steps; ask me to continue if needed.)").strip()
-    return {"reply": text or "(no answer)", "tool_calls": calls, "scenario_changed": changed,
-            "version": E.version, "runtime_s": round(time.time() - t0, 1), "model": getattr(resp, "model", model)}
+    out = {"reply": text or "(no answer)", "tool_calls": calls, "scenario_changed": changed,
+           "version": E.version, "runtime_s": round(time.time() - t0, 1), "model": getattr(resp, "model", model)}
+    if return_trace:
+        out["tool_outputs"] = trace
+    return out

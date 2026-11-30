@@ -1,0 +1,82 @@
+dest_id,name,category,component,residents_low_stress,residents_share,destinations_reachable
+D000,Princeton High School,school,0,23314.0,0.7614723846229219,65
+D001,Princeton Middle School,school,0,23314.0,0.7614723846229219,65
+D002,Princeton Theological Seminary,university,0,23314.0,0.7614723846229219,65
+D003,Littlebrook ES,school,0,23314.0,0.7614723846229219,65
+D004,Hun School of Princeton,school,0,23314.0,0.7614723846229219,65
+D005,Institute for Advanced Study,university,0,23314.0,0.7614723846229219,65
+D006,Firestone Library,university,0,23314.0,0.7614723846229219,65
+D007,Mudd Library,university,0,23314.0,0.7614723846229219,65
+D008,Princeton Public Library,library,0,23314.0,0.7614723846229219,65
+D009,Lewis Library,university,0,23314.0,0.7614723846229219,65
+D010,Saint Paul School,school,0,23314.0,0.7614723846229219,65
+D011,Princeton House Behavioral Health,health,595,26.0,0.0008492014240454649,0
+D012,Princeton Municipal Building - Witherspoon Hall,civic,527,0.0,0.0,0
+D013,Princeton Friends School,school,0,23314.0,0.7614723846229219,65
+D014,The Lewis School of Princeton,school,0,23314.0,0.7614723846229219,65
+D015,Civic & community (unnamed),civic,0,23314.0,0.7614723846229219,65
+D016,New College West,university,0,23314.0,0.7614723846229219,65
+D017,Yeh College,university,0,23314.0,0.7614723846229219,65
+D018,Princeton Dermatology Associates,health,644,374.0,0.012215435868961688,0
+D019,American Boychoir School,school,233,44.0,0.001437110102230787,0
+D020,Stony Brook School,school,0,23314.0,0.7614723846229219,65
+D021,Westminster Choir College,university,0,23314.0,0.7614723846229219,65
+D022,Princeton Day School,school,0,23314.0,0.7614723846229219,65
+D023,Johnson Park School,school,0,23314.0,0.7614723846229219,65
+D024,Community Park Elementary School,school,0,23314.0,0.7614723846229219,65
+D025,Princeton Graduate College,university,0,23314.0,0.7614723846229219,65
+D026,Riverside Elementary School,school,0,23314.0,0.7614723846229219,65
+D027,Princeton French School,school,0,23314.0,0.7614723846229219,65
+D028,Princeton Charter School,school,0,23314.0,0.7614723846229219,65
+D029,Princeton Nassau Pediatrics,health,0,23314.0,0.7614723846229219,65
+D030,Princeton Senior Resource Center,civic,0,23314.0,0.7614723846229219,65
+D031,Palmer Square Post Office,civic,0,23314.0,0.7614723846229219,65
+D032,Bayard Rustin Center for Social Justice,civic,0,23314.0,0.7614723846229219,65
+D033,Princeton Foot & Ankle Associates,health,0,23314.0,0.7614723846229219,65
+D034,Wawa,grocery,0,23314.0,0.7614723846229219,65
+D035,CVS Pharmacy,health,88,0.0,0.0,0
+D036,La Lupita Grocery,grocery,0,23314.0,0.7614723846229219,65
+D037,Walgreens,health,0,23314.0,0.7614723846229219,65
+D038,Princeton Shopping Center,commercial,0,23314.0,0.7614723846229219,65
+D039,Palmer Square,commercial,0,23314.0,0.7614723846229219,65
+D040,Community Park South,park,0,23314.0,0.7614723846229219,65
+D041,Princeton Battlefield State Park,park,0,23314.0,0.7614723846229219,65
+D042,Institute Woods,park,0,23314.0,0.7614723846229219,65
+D043,Charles H. Rogers Wildlife Refuge,park,0,23314.0,0.7614723846229219,65
+D044,Turning Basin Park,park,0,23314.0,0.7614723846229219,65
+D045,Cannon Green,park,0,23314.0,0.7614723846229219,65
+D046,Greenway Meadows,park,0,23314.0,0.7614723846229219,65
+D047,Grover Park,park,1001,0.0,0.0,0
+D048,Barbara Smoyer Park,park,0,23314.0,0.7614723846229219,65
+D049,Hilltop Park,park,100,267.0,0.008720645393082274,0
+D050,Albert E. Hinds Plaza,park,0,23314.0,0.7614723846229219,65
+D051,Quarry Park,park,0,23314.0,0.7614723846229219,65
+D052,Palmer Square Green,park,0,23314.0,0.7614723846229219,65
+D053,Tiger Park,park,0,23314.0,0.7614723846229219,65
+D054,Community Park North,park,420,0.0,0.0,1
+D055,Farmview Fields,park,0,23314.0,0.7614723846229219,65
+D056,Harrison Street Park,park,0,23314.0,0.7614723846229219,65
+D057,Potts Park,park,0,23314.0,0.7614723846229219,65
+D058,Sigmund Park,park,0,23314.0,0.7614723846229219,65
+D059,Van Dyke Wright Park,park,0,23314.0,0.7614723846229219,65
+D060,John Witherspoon Woods,park,73,53.0,0.0017310644413234477,0
+D061,Herrontown Woods,park,0,23314.0,0.7614723846229219,65
+D062,Woodfield Reservation,park,525,0.0,0.0,0
+D063,Mary Moss Park,park,0,23314.0,0.7614723846229219,65
+D064,Lake Field,park,0,23314.0,0.7614723846229219,65
+D065,Lawrence Circle Park,park,0,23314.0,0.7614723846229219,65
+D066,All Saints Preserve,park,0,23314.0,0.7614723846229219,65
+D067,Autumn Hill Reservation,park,0,23314.0,0.7614723846229219,65
+D068,Billy Johnson Mountain Lakes Nature Preserve,park,420,0.0,0.0,1
+D069,Stuart Country Day School of the Sacred Heart,school,0,23314.0,0.7614723846229219,65
+D070,Princeton,transit,0,23314.0,0.7614723846229219,65
+D071,Princeton Academy of the Sacred Heart,school,532,0.0,0.0,0
+D072,D'Angelo Italian Market,grocery,0,23314.0,0.7614723846229219,65
+D073,CVS Pharmacy,health,0,23314.0,0.7614723846229219,65
+D074,McCaffrey's Food Markets,grocery,0,23314.0,0.7614723846229219,65
+D075,Whole Earth Center,grocery,729,0.0,0.0,0
+D076,7-Eleven,grocery,0,23314.0,0.7614723846229219,65
+D077,Santé Integrative Pharmacy,health,0,23314.0,0.7614723846229219,65
+D078,Food & grocery (unnamed),grocery,2,394.0,0.012868667733612046,0
+D079,Princeton Battle Monument,park,888,7.0,0.00022863115262762517,0
+D080,Marquand Park,park,0,23314.0,0.7614723846229219,65

@@ -115,8 +115,10 @@ class Problem:
             for kk, g in inc.groupby("k"):
                 full[kk] = sorted(set(g.a) | set(g.b))
             self.inc = full
-        # "gap" corridors: join >= 2 distinct components that each have meaningful low-stress length
-        self.is_gap = np.array([sum(comp_len[c] >= min_gap_component_m for c in s) >= 2 for s in self.inc])
+        # "gap" corridors: join >= 2 distinct components that each have meaningful low-stress
+        # length or contain destinations/residents
+        meaningful = (comp_len >= min_gap_component_m) | (self.Wd > 0) | (self.Wo > 0)
+        self.is_gap = np.array([sum(meaningful[c] for c in s) >= 2 for s in self.inc])
         self.baseline = self.value([])
 
     # ---------------------------------------------------------------- objective
@@ -203,10 +205,30 @@ class Problem:
         return self._result("myopic_greedy", sel, budget, t0, trace)
 
     def path_greedy(self, budget, max_sources: int | None = None):
-        """Repeatedly add the corridor set on a cheapest path between two weighted
-        components, picking the path with the best (objective gain / added cost)."""
+        """Path-based greedy with a knapsack safeguard.
+
+        Run (a) the ratio greedy from scratch and (b) the same greedy seeded with the
+        single affordable path of largest *absolute* gain, and return the better. (a)
+        alone can spend a tight budget on a cheap, high-ratio path and then be unable to
+        afford a more valuable one (classic budgeted-coverage failure)."""
         t0 = time.time()
-        sel, spent, trace = [], 0.0, []
+        a, best_abs = self._path_greedy_run(budget, [], max_sources)
+        out = a
+        if best_abs is not None and set(best_abs[1]) - set(self.cid_pos[c] for c in a.selected):
+            b, _ = self._path_greedy_run(budget, best_abs[1], max_sources)
+            if b.value > a.value + 1e-12:
+                out = b
+                out.info["seeded_with_best_single_path"] = True
+        out.runtime_s = time.time() - t0
+        return out
+
+    def _path_greedy_run(self, budget, seed_path, max_sources):
+        t0 = time.time()
+        sel, spent, trace = list(seed_path), float(self.cost[list(seed_path)].sum()) if seed_path else 0.0, []
+        if seed_path:
+            trace.append({"corridor_ids": [self.cid[k] for k in seed_path], "cost": spent,
+                          "marginal_gain": self.value(sel) - self.baseline, "seed": True})
+        best_abs = None
         K = len(self.cid)
         while True:
             uf = UnionFind(self.ncomp)
@@ -272,6 +294,8 @@ class Problem:
                     ratio = gain / max(cost, 1e-9)
                     if best is None or ratio > best[0]:
                         best = (ratio, path_k, cost)
+                    if not trace and not seed_path and (best_abs is None or gain > best_abs[0]):
+                        best_abs = (gain, list(path_k), cost)
             if best is None:
                 break
             _, path_k, cost = best
@@ -280,7 +304,7 @@ class Problem:
             spent += cost
             trace.append({"corridor_ids": [self.cid[k] for k in path_k], "cost": float(cost),
                           "marginal_gain": self.value(sel) - prev})
-        return self._result("path_greedy", sel, budget, t0, trace)
+        return self._result("path_greedy", sel, budget, t0, trace), best_abs
 
     # ---------------------------------------------------------------- exact
     def reduced_instance(self):
