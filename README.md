@@ -20,8 +20,56 @@ assistant that runs the same analysis engine.
 - **Static demo (no server needed):** https://claude.ai/artifact/8V1gwkDWFHCyK4LTdoMcKK. It is private to the
   owner until shared from its Share menu. It holds about 1,650 precomputed scenarios. The same files are in
   `demo/`; to serve them locally, run `python -m http.server` inside `demo/`.
-- **Full app** (any budget or setting, the exact solver, the AI planning assistant): run
-  `uvicorn app.server:app --port 8000` (see below).
+- **Full app** (any budget or setting, the exact solver, the AI planning assistant): see the quick start below.
+
+## Quick start: run the dashboard on your laptop
+The processed data are committed, so nothing needs to be downloaded. Python 3.11 or newer is required.
+
+1. Clone the repository and switch to the project branch:
+
+```bash
+git clone https://github.com/vhparikh/CEE420-Final.git && cd CEE420-Final && git checkout claude/focused-brahmagupta-geny6v
+```
+
+2. Create a virtual environment and install the dependencies:
+
+```bash
+python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
+```
+
+3. Optional, for the AI planning assistant: copy the example settings file, then put your key on the
+   `ANTHROPIC_API_KEY=` line of `.env`. Skip this step and everything else still works.
+
+```bash
+cp .env.example .env
+```
+
+4. Start the dashboard, then open http://localhost:8000 in a browser:
+
+```bash
+uvicorn app.server:app --port 8000
+```
+
+### Using the dashboard
+- **Left panel:**
+  - Set the budget in km of upgrades or in dollars, choosing a low, medium or high cost scenario.
+  - Pick a planning objective: all destinations, schools, essential services, residential access, or
+    underserved residents.
+  - Pick a strategy: the optimizer, the 2017 plan, shortest gaps, random, or single-corridor greedy.
+  - Results update automatically.
+- **Map:**
+  - Green streets are low-stress, red/orange are high-stress, and blue dashed lines are the recommended upgrades.
+  - Click any street or destination for details, including why a corridor was recommended.
+  - "Show after upgrades" and the "Low-stress islands" layer show how the upgrades merge disconnected islands.
+- **Right panel:**
+  - The headline connectivity change and the ranked list of projects. Click a project to zoom to it.
+  - A comparison of strategies and access by destination type.
+- **AI planning assistant:** ask in plain English, for example "If Princeton had $500,000, which streets should
+  it prioritize?" or "What happens if we prioritize schools?". The assistant runs the same engine, and any
+  scenario it runs appears on the map.
+- **"Methodology & data"** (top right) explains the data, the method and its limitations in plain language.
+
+To regenerate the results and figures, follow "Reproduce everything" below.
 
 ## Headline findings
 <!-- HEADLINE:START -->
