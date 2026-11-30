@@ -16,6 +16,13 @@ assistant that runs the same analysis engine.
 > Exploratory planning scenarios based on public data and a simplified LTS model. Not an engineering study, cost
 > estimate, or safety certification. See [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 
+## Try it
+- **Static demo (no server needed):** https://claude.ai/artifact/8V1gwkDWFHCyK4LTdoMcKK. It is private to the
+  owner until shared from its Share menu. It holds about 1,650 precomputed scenarios. The same files are in
+  `demo/`; to serve them locally, run `python -m http.server` inside `demo/`.
+- **Full app** (any budget or setting, the exact solver, the AI planning assistant): run
+  `uvicorn app.server:app --port 8000` (see below).
+
 ## Headline findings
 <!-- HEADLINE:START -->
 All numbers come from `results/RESULTS.md`, which is generated from `results/experiments.json`. The default

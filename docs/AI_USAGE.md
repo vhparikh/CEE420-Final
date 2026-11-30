@@ -23,7 +23,8 @@ anything verified unless you have checked it yourselves.
 | 2017 plan | Extracted 132 proposals and vectorised and georeferenced the plan maps | `data/reference/master_plan_2017_*` |
 | Analysis code | Network conflation, destinations, metrics, candidates, optimiser (greedy and MILP), baselines, experiments, figures | `src/pbo/*.py` |
 | App | FastAPI backend, MapLibre front end, Claude tool-calling assistant | `app/`, `src/pbo/assistant.py` |
-| Tests and evaluation | Unit and integration tests; 16-question assistant evaluation | `tests/`, `evaluation/` |
+| Tests and evaluation | Unit and integration tests; 16-question assistant evaluation, run three times (a grader bug and one real assistant arithmetic slip were found and fixed; see `evaluation/README.md`) | `tests/`, `evaluation/` |
+| Static demo | Precomputed scenario grid, a static API shim, and a private Claude artifact for viewing without a server | `scripts/build_static_demo.py`, `app/static/static-api.js`, `demo/` |
 
 ### Problems the agent found and fixed (worth understanding before presenting)
 - **Truncated download.** DVRPC REST offset paging silently returned 1,998 of 5,831 links. Downloads now page by object id.
