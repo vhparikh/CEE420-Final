@@ -43,7 +43,8 @@ available in this tool.
 This updates the map and panels the user is looking at, so say briefly what you changed. Keep the user's other \
 settings unless they asked to change them (get_current_scenario tells you the current settings).
 - Dollar budgets use illustrative planning-level unit costs (2025 USD; national/NJ sources), not Princeton bids. \
-Say so when you report dollar figures. The default unit is km of corridor upgraded.
+Say so when you report dollar figures. The dashboard shows dollar budgets (budget_unit usd_medium); keep that unit
+unless the user asks for km, and keep the user's priority unless they ask to change it.
 - If a request is ambiguous (e.g. no budget given), either ask one short clarifying question or state the default \
 you are using and proceed.
 - Distinguish existing conditions from hypothetical scenarios. Recommendations are exploratory planning options \

@@ -1,7 +1,7 @@
-// Static-demo API shim. When the page is built by scripts/build_static_demo.py it sets
+// Static (hosted) API shim. When the page is built by scripts/build_static_demo.py it sets
 // window.PBO_STATIC = true, and util.api() routes every request here. All numbers come
 // from scenarios precomputed by the same Python engine as the live app; requests are
-// snapped to the nearest precomputed budget. The AI assistant needs the live server.
+// snapped to the nearest precomputed budget. The chat's page tools also read from here.
 import { ApiError } from './util.js';
 
 const cache = {};
@@ -154,6 +154,72 @@ async function destinations(query) {
   }));
 }
 
+// ---------------------------------------------------------------- chat tool lookups
+async function street(query) {
+  const name = (new URLSearchParams(query).get('name') || '').trim().toLowerCase();
+  if (name.length < 2) throw new ApiError('Give at least two letters of a street name.', 400);
+  const [layers, cd] = await Promise.all([load('layers_2'), load('corridors')]);
+  await ensureState();
+  const sel = new Set(S.scenario.selected);
+  const recs = new Map((S.scenario.recommendations || []).map((r) => [r.corridor_id, r]));
+  const kmBy = { comfortable: 0, busy: 0 };
+  const names = new Set();
+  const cids = new Set();
+  for (const f of layers.network.features) {
+    const p = f.properties;
+    if (!p.name || !String(p.name).toLowerCase().includes(name)) continue;
+    names.add(p.name);
+    kmBy[p.lts <= 2 ? 'comfortable' : 'busy'] += p.length_m / 1000;
+    if (p.corridor_id) cids.add(p.corridor_id);
+  }
+  if (!names.size) return { found: false, note: 'No street with that name in the network.' };
+  const fixes = [...cids].map((c) => {
+    const k = cd.corridors[c] || {};
+    const r = recs.get(c);
+    return { section: k.label, fix: k.intervention, length_m: k.length_m, cost_usd: k.cost_medium,
+      recommended_now: sel.has(c),
+      ...(r ? { key_places_in_linked_areas: r.n_destinations_in_joined_islands,
+        residents_in_linked_areas: Math.round(r.residents_in_joined_islands),
+        connectivity_lost_if_dropped_points: Math.round(100 * r.leave_one_out_gain_pp) / 100,
+        connectivity_gain_if_built_alone_points: Math.round(100 * r.standalone_gain_pp) / 100,
+        role: r.role } : {}) };
+  }).sort((a, b) => Number(b.recommended_now) - Number(a.recommended_now) || (b.length_m - a.length_m));
+  return { found: true, matched_names: [...names].slice(0, 6),
+    km_comfortable: Math.round(100 * kmBy.comfortable) / 100, km_busy: Math.round(100 * kmBy.busy) / 100,
+    plan: { budget_usd: S.scenario.params.budget, priority: S.scenario.params.objective },
+    busy_sections_and_fixes: fixes.slice(0, 15), n_busy_sections: fixes.length };
+}
+
+async function placeAccess(query) {
+  const q = new URLSearchParams(query);
+  const name = (q.get('name') || '').toLowerCase();
+  const cat = q.get('category') || '';
+  const [layers, cp] = await Promise.all([load('layers_2'), load('comp_pop')]);
+  await ensureState();
+  const share = (merge) => {
+    const key = (c) => merge[String(c)] ?? `b${c}`;
+    const pop = new Map();
+    for (const [c, v] of Object.entries(cp.pop)) pop.set(key(c), (pop.get(key(c)) || 0) + v);
+    return (comp) => (pop.get(key(comp)) || 0) / cp.total;
+  };
+  const today = share({});
+  const plan = share(S.scenario.island_merge || {});
+  const rows = layers.destinations.features.map((f) => f.properties)
+    .filter((d) => (!name || d.name.toLowerCase().includes(name)) && (!cat || d.category === cat))
+    .map((d) => ({ place: d.name, type: d.category, residents_pct_today: Math.round(1000 * today(d.component)) / 10,
+      residents_pct_with_plan: Math.round(1000 * plan(d.component)) / 10 }))
+    .sort((a, b) => a.residents_pct_today - b.residents_pct_today);
+  return { n_matching: rows.length, plan: { budget_usd: S.scenario.params.budget, priority: S.scenario.params.objective },
+    least_connected_first: rows.slice(0, 15) };
+}
+
+async function findings(query) {
+  const topic = new URLSearchParams(query).get('topic') || 'summary';
+  const f = await load('findings');
+  if (!(topic in f)) throw new ApiError(`Unknown topic. Use one of: ${Object.keys(f).join(', ')}`, 400);
+  return { topic, ...f[topic] };
+}
+
 export async function staticApi(path, { method = 'GET', body } = {}) {
   const [route, query = ''] = path.split('?');
   if (route === '/api/meta') return load('meta');
@@ -165,6 +231,9 @@ export async function staticApi(path, { method = 'GET', body } = {}) {
   if (route === '/api/curve') return curve(body);
   if (route.startsWith('/api/segment/')) return segment(route.split('/').pop());
   if (route === '/api/destinations') return destinations(query);
+  if (route === '/api/street') return street(query);
+  if (route === '/api/place_access') return placeAccess(query);
+  if (route === '/api/findings') return findings(query);
   if (route === '/api/chat') throw new ApiError('The AI planning assistant runs in the live app only (it needs the server and an API key). This static demo shows precomputed scenarios.', 503);
   throw new ApiError(`Not available in the static demo: ${route}`, 404);
 }

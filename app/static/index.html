@@ -2,237 +2,138 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Princeton Bike Network Optimizer</title>
-  <meta name="description" content="Municipal planning dashboard for prioritising low-stress bicycle network upgrades in Princeton, NJ.">
+  <meta name="description" content="Pick a budget and a priority; see which street upgrades best connect Princeton's low-stress bike network.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
   <link rel="stylesheet" href="/static/style.css">
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js" defer></script>
   <script type="module" src="/static/app.js"></script>
 </head>
 <body>
-<a class="skip-link" href="#results-panel">Skip to scenario results</a>
-<header class="site-header">
-  <div class="brand">
-    <svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="8" cy="21" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="24" cy="21" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 21l5-10h8l3 10M13 11l5 10h-2M19 7h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <div>
-      <h1>Princeton Bike Network Optimizer</h1>
-      <p class="subtitle">Municipal infrastructure planning assistant</p>
-    </div>
-  </div>
-  <div class="header-actions">
-    <span class="header-tag">CEE 420 Urban AI &middot; Princeton University</span>
-    <button type="button" class="btn btn-ghost" id="open-method" aria-haspopup="dialog">Methodology &amp; data</button>
-  </div>
-</header>
-
-<main class="layout">
-  <!-- LEFT: configuration -->
-  <aside class="panel panel-left" aria-labelledby="cfg-title">
-    <h2 id="cfg-title" class="panel-title">Configure scenario</h2>
-    <form id="cfg-form" novalidate>
-      <section class="card">
-        <div class="field-head">
-          <label for="budget-slider" class="label">Investment budget</label>
-        </div>
-        <div class="budget-value" id="budget-display" aria-live="polite">&mdash;</div>
-        <div class="budget-sub" id="budget-sub"></div>
-        <input type="range" id="budget-slider" min="0" max="10" step="0.1" value="2" aria-describedby="budget-sub">
-        <div class="range-ends"><span id="budget-min">0</span><span id="budget-max">10</span></div>
-
-        <div class="label small-gap" id="unit-label">Budget expressed as</div>
-        <div class="seg" role="group" aria-labelledby="unit-label">
-          <button type="button" class="seg-btn" data-unit="km" aria-pressed="true">Length (km)</button>
-          <button type="button" class="seg-btn" data-unit="usd" aria-pressed="false">Dollars</button>
-        </div>
-        <div class="field" id="cost-level-field" hidden>
-          <label for="cost-level" class="label">Unit-cost scenario</label>
-          <select id="cost-level">
-            <option value="low">Low (paint &amp; signage heavy)</option>
-            <option value="medium" selected>Medium</option>
-            <option value="high">High (separated facilities)</option>
-          </select>
-        </div>
-      </section>
-
-      <section class="card">
-        <fieldset>
-          <legend class="label">Planning objective</legend>
-          <div id="objective-options" class="radio-list"></div>
-        </fieldset>
-      </section>
-
-      <section class="card">
-        <label for="strategy" class="label">Strategy</label>
-        <select id="strategy"></select>
-        <p class="hint" id="strategy-hint"></p>
-
-        <details class="advanced">
-          <summary>Advanced settings</summary>
-          <div class="field">
-            <span class="label" id="lts-label">Low-stress threshold (max LTS)</span>
-            <div class="seg" role="group" aria-labelledby="lts-label" id="lts-seg">
-              <button type="button" class="seg-btn" data-lts="1" aria-pressed="false">LTS 1</button>
-              <button type="button" class="seg-btn" data-lts="2" aria-pressed="true">LTS 2</button>
-              <button type="button" class="seg-btn" data-lts="3" aria-pressed="false">LTS 3</button>
-            </div>
-            <p class="hint">LTS 2 is tolerable for most adults; LTS 1 is suitable for children.</p>
-          </div>
-          <div class="field">
-            <label for="radius" class="label">Last-block allowance</label>
-            <select id="radius">
-              <option value="0">None (0 m)</option>
-              <option value="150" selected>150 m on any street</option>
-            </select>
-          </div>
-        </details>
-      </section>
-
-      <button type="submit" class="btn btn-primary btn-run" id="run-btn">
-        <span class="spinner" aria-hidden="true"></span><span class="btn-label">Run optimization</span>
-      </button>
-      <p class="hint hint-center" id="auto-hint">Results refresh automatically as you change settings.</p>
-      <div class="inline-error" id="run-error" role="alert" hidden></div>
-    </form>
-
-    <section class="card legend-card" aria-labelledby="legend-title">
-      <h3 id="legend-title" class="label">Map layers</h3>
-      <ul class="legend" id="legend">
-        <li><label><input type="checkbox" data-layer="low" checked><span class="sw sw-line" style="--c:#1a9850"></span><span class="sw sw-line" style="--c:#91cf60"></span>Low stress <span class="muted" id="lg-low-lts">(LTS 1–2)</span></label></li>
-        <li><label><input type="checkbox" data-layer="high" checked><span class="sw sw-line" style="--c:#fc8d59"></span><span class="sw sw-line" style="--c:#d73027"></span>High stress <span class="muted" id="lg-high-lts">(LTS 3–4)</span></label></li>
-        <li><label><input type="checkbox" data-layer="upgrades" checked><span class="sw sw-dash"></span>Proposed upgrades</label></li>
-        <li><label><input type="checkbox" data-layer="islands"><span class="sw sw-islands"></span>Low-stress islands</label></li>
-        <li><label><input type="checkbox" data-layer="destinations" checked><span class="sw sw-dot"></span>Destinations</label></li>
-        <li><label><input type="checkbox" data-layer="plan"><span class="sw sw-plan"></span>2017 plan alignments</label></li>
-      </ul>
-    </section>
-  </aside>
-
-  <!-- CENTER: map + chart -->
-  <section class="center-col" aria-label="Map and investment curve">
-    <div class="map-wrap">
-      <div id="map" role="region" aria-label="Interactive map of Princeton street network by level of traffic stress"></div>
-      <div class="map-overlay map-toggle">
-        <label class="switch">
-          <input type="checkbox" id="after-toggle" role="switch" aria-checked="false">
-          <span class="switch-track" aria-hidden="true"></span>
-          <span>Show after upgrades</span>
-        </label>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="8" cy="21" r="6"/><circle cx="24" cy="21" r="6"/><path d="M8 21l5-10h7l4 10M13 11l5 10h-5M18 8h4"/></svg>
+      <div>
+        <h1>Princeton Bike Network Optimizer</h1>
+        <p class="tagline">Which street upgrades would connect Princeton's bike network the most?</p>
       </div>
-      <div class="map-loading" id="map-loading" role="status">
-        <span class="spinner dark" aria-hidden="true"></span>
-        <span id="map-loading-text">Loading street network (≈4&nbsp;MB)…</span>
+    </div>
+    <button class="link-btn" id="about-btn" type="button">How this works</button>
+  </header>
+
+  <aside class="panel" aria-label="Plan and results">
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-plan" aria-selected="true" aria-controls="view-plan">Plan</button>
+      <button role="tab" id="tab-chat" aria-selected="false" aria-controls="view-chat">Ask AI</button>
+    </div>
+
+    <section class="view" id="view-plan" role="tabpanel" aria-labelledby="tab-plan">
+      <div class="block">
+        <label class="step" for="budget">1 · Budget</label>
+        <div class="budget-row">
+          <output id="budget-out" class="budget-value" for="budget">$500,000</output>
+        </div>
+        <input type="range" id="budget" min="0" max="2000000" step="50000" value="500000" aria-describedby="budget-help">
+        <div class="presets" id="presets">
+          <button type="button" data-v="250000">$250K</button>
+          <button type="button" data-v="500000">$500K</button>
+          <button type="button" data-v="1000000">$1M</button>
+          <button type="button" data-v="2000000">$2M</button>
+        </div>
+        <p class="help" id="budget-help">Planning-level construction cost (2025 dollars).</p>
       </div>
-      <div class="map-overlay map-hint" id="map-hint">Click a street or destination for details</div>
-    </div>
-    <div class="card chart-card">
-      <div class="card-head">
-        <h2 class="card-title">Connectivity vs. investment</h2>
-        <span class="status-dot" id="curve-status" aria-live="polite"></span>
+
+      <div class="block">
+        <span class="step" id="prio-label">2 · Priority</span>
+        <div class="chips" id="priority" role="radiogroup" aria-labelledby="prio-label">
+          <button type="button" role="radio" data-k="all_destinations" aria-checked="true">All key places</button>
+          <button type="button" role="radio" data-k="schools" aria-checked="false">Schools</button>
+          <button type="button" role="radio" data-k="essential_services" aria-checked="false">Daily needs</button>
+          <button type="button" role="radio" data-k="underserved_essential" aria-checked="false">Underserved areas</button>
+        </div>
+        <p class="help" id="prio-help"></p>
       </div>
-      <p class="card-sub" id="curve-sub">Share achieved by each strategy as the budget grows.</p>
-      <div class="chart-box"><canvas id="curve-chart" aria-label="Line chart of connectivity against budget for three strategies" role="img"></canvas></div>
-      <div class="inline-error" id="curve-error" role="alert" hidden></div>
-    </div>
-  </section>
 
-  <!-- RIGHT: results -->
-  <aside class="panel panel-right" id="results-panel" aria-labelledby="res-title" tabindex="-1">
-    <div class="panel-title-row">
-      <h2 id="res-title" class="panel-title">Scenario results</h2>
-      <span class="source-tag" id="source-tag"></span>
-    </div>
-    <section class="card headline-card" id="headline-card" aria-live="polite">
-      <div class="busy-veil" aria-hidden="true"><span class="spinner dark"></span></div>
-      <div class="headline-label" id="hl-label">Low-stress connectivity</div>
-      <div class="headline"><span id="hl-before">–</span><span class="arrow" aria-label="to">→</span><span id="hl-after" class="hl-after">–</span></div>
-      <div class="headline-gain" id="hl-gain"></div>
-      <div class="headline-metric" id="hl-metric"></div>
-      <dl class="stats" id="stats"></dl>
-      <ul class="warnings" id="warnings"></ul>
+      <div class="block result" aria-live="polite">
+        <span class="step">3 · Result</span>
+        <div class="bigline"><span id="r-before">–</span><span class="arrow" aria-hidden="true">→</span><strong id="r-after">–</strong></div>
+        <p class="metric-note" id="r-note">Loading…</p>
+        <div class="meter" aria-hidden="true"><span class="m-before" id="m-before"></span><span class="m-after" id="m-after"></span></div>
+        <p class="facts" id="r-facts"></p>
+        <p class="err" id="r-err" hidden></p>
+      </div>
+
+      <div class="block">
+        <div class="block-head"><span class="step">Where to build</span><span class="muted" id="p-count"></span></div>
+        <ol class="projects" id="projects"></ol>
+        <button class="link-btn small" id="more-btn" type="button" hidden>Show all</button>
+      </div>
+
+      <div class="block">
+        <span class="step">Same budget, other approaches</span>
+        <ul class="compare" id="compare"></ul>
+      </div>
+
+      <p class="fineprint" id="disclaimer">Exploratory planning scenarios from public data. Not an engineering study, cost estimate or safety rating.</p>
     </section>
 
-    <section class="card">
-      <div class="card-head"><h3 class="card-title">Recommended projects</h3><span class="muted small" id="proj-count"></span></div>
-      <ol class="projects" id="projects"></ol>
-      <button type="button" class="btn btn-link" id="proj-more" hidden>Show all projects</button>
-    </section>
-
-    <section class="card">
-      <div class="card-head"><h3 class="card-title">Compare strategies</h3><span class="status-dot" id="cmp-status"></span></div>
-      <p class="card-sub">Gain in the selected objective at the same budget.</p>
-      <ul class="bars" id="compare"></ul>
-      <div class="inline-error" id="cmp-error" role="alert" hidden></div>
-    </section>
-
-    <section class="card">
-      <div class="card-head"><h3 class="card-title">Access by destination type</h3></div>
-      <p class="card-sub">Share of residents with a low-stress route. <span class="key key-before"></span>Today <span class="key key-after"></span>After upgrades</p>
-      <ul class="cov" id="coverage"></ul>
-    </section>
-
-    <section class="card chat-card" aria-labelledby="chat-title">
-      <div class="card-head"><h3 class="card-title" id="chat-title">AI planning assistant</h3><span class="badge" id="chat-badge"></span></div>
-      <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-label="Conversation with the planning assistant"></div>
-      <div class="chips" id="chat-chips" aria-label="Example questions"></div>
+    <section class="view" id="view-chat" role="tabpanel" aria-labelledby="tab-chat" hidden>
+      <div class="chat-log" id="chat-log" role="log" aria-live="polite"></div>
+      <div class="suggest" id="suggest"></div>
       <form class="chat-form" id="chat-form">
-        <label for="chat-input" class="sr-only">Ask the planning assistant</label>
-        <textarea id="chat-input" rows="1" placeholder="Ask a question…" autocomplete="off"></textarea>
-        <button type="submit" class="btn btn-primary btn-send" id="chat-send" aria-label="Send question">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 21 3l-8.5 18-2-7.5z" fill="currentColor"/></svg>
-        </button>
+        <label class="sr-only" for="chat-input">Ask a question</label>
+        <textarea id="chat-input" rows="2" placeholder="Ask about streets, budgets or priorities…"></textarea>
+        <div class="chat-actions">
+          <span class="muted small" id="chat-status"></span>
+          <button type="button" class="btn ghost" id="chat-stop" hidden>Stop</button>
+          <button type="submit" class="btn primary" id="chat-send">Send</button>
+        </div>
       </form>
     </section>
   </aside>
-</main>
 
-<footer class="site-footer">
-  <p class="disclaimer" id="disclaimer"><strong>Disclaimer:</strong> Exploratory planning scenario based on public data and a simplified Level of Traffic Stress model. Not an engineering study, cost estimate, or safety certification.</p>
-  <p class="credits">Data: DVRPC Level of Traffic Stress &middot; OpenStreetMap contributors &middot; 2020 U.S. Census &middot; 2017 Princeton Bicycle Mobility Plan. Princeton University CEE 420 student project.</p>
-</footer>
+  <main class="mapwrap" aria-label="Map">
+    <div id="map"></div>
+    <div class="map-ui">
+      <div class="seg" role="radiogroup" aria-label="Map view">
+        <button type="button" role="radio" id="v-today" aria-checked="false">Today</button>
+        <button type="button" role="radio" id="v-after" aria-checked="true">With upgrades</button>
+      </div>
+    </div>
+    <div class="legend" aria-label="Legend">
+      <span><i class="sw sw-low"></i>Comfortable street or path</span>
+      <span><i class="sw sw-high"></i>Busy, stressful street</span>
+      <span id="lg-upg"><i class="sw sw-upg"></i>Recommended upgrade</span>
+      <span><i class="sw sw-dest"></i>Key place</span>
+    </div>
+    <div class="toast" id="toast" role="status" hidden></div>
+  </main>
+</div>
 
-<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-
-<dialog id="method-dialog" aria-labelledby="method-title">
-  <div class="dialog-head">
-    <h2 id="method-title">Methodology &amp; data</h2>
-    <button type="button" class="btn btn-icon" id="close-method" aria-label="Close methodology">&times;</button>
-  </div>
-  <div class="dialog-body">
-    <h3>What this tool does</h3>
-    <p>It asks a simple question: <em>with a limited budget, which street upgrades would connect the most people and places by bicycle routes that feel comfortable?</em> It compares an optimizer against the 2017 plan and simple rules of thumb.</p>
-    <h3>Data sources</h3>
-    <ul>
-      <li><strong>DVRPC Level of Traffic Stress network</strong> &mdash; regional stress ratings for most streets.</li>
-      <li><strong>OpenStreetMap</strong> &mdash; the street and trail network, bike facilities, and LTS estimates where DVRPC has no rating (flagged as “inferred”).</li>
-      <li><strong>2020 U.S. Census blocks</strong> &mdash; where residents live.</li>
-      <li><strong>Destinations</strong> &mdash; schools, groceries, pharmacies, libraries, civic sites, parks, the rail station, commercial centres and university sites.</li>
-      <li><strong>2017 Princeton Bicycle Mobility Plan</strong> &mdash; the corridors the plan proposed, used as a comparison strategy.</li>
-      <li><strong>Unit costs</strong> &mdash; illustrative per-km and per-crossing costs based on NJDOT and FHWA ranges, with low / medium / high scenarios.</li>
-    </ul>
-    <h3>Level of Traffic Stress (LTS)</h3>
-    <ol class="lts-explain">
-      <li><span class="lts-badge lts1">LTS 1</span> Comfortable for all ages, including children (trails, quiet residential streets).</li>
-      <li><span class="lts-badge lts2">LTS 2</span> Comfortable for most adults (low-speed streets, bike lanes on calm roads).</li>
-      <li><span class="lts-badge lts3">LTS 3</span> Only confident riders (busier roads, faster traffic).</li>
-      <li><span class="lts-badge lts4">LTS 4</span> High stress; most people will not ride here.</li>
+<dialog id="about" aria-labelledby="about-title">
+  <form method="dialog" class="about">
+    <h2 id="about-title">How this works</h2>
+    <ol class="how">
+      <li><strong>Rate every street.</strong> Each street gets a Level of Traffic Stress (LTS 1–4) from traffic speed, lanes and bike facilities, using DVRPC's regional data. LTS 1–2 is comfortable for most adults; 3–4 is stressful.</li>
+      <li><strong>Find the gaps.</strong> Comfortable streets form "islands" separated by busy roads. Princeton has 377 of them. Two places are connected if you can ride between them without using a busy road.</li>
+      <li><strong>Pick upgrades within the budget.</strong> Busy street segments can get a bike lane, buffered lane or protected lane (whichever makes them comfortable). An optimizer chooses the set of upgrades that connects the most places for the money, including pairs of links that only help together.</li>
+      <li><strong>Compare.</strong> The same budget is also spent the way the 2017 Princeton Bicycle Mobility Plan would, on the shortest gaps first, and at random.</li>
     </ol>
-    <h3>What “connected” means</h3>
-    <p>Low-stress streets form <em>islands</em>: groups of streets you can ride between without touching a high-stress street. Two places are connected when they sit on the same island. Homes and destinations may use up to <strong>150&nbsp;m</strong> of any street to reach the low-stress network (the last-block allowance).</p>
-    <h3>How the optimization works</h3>
-    <p>Each candidate project is a short corridor that would bridge high-stress gaps. The optimizer picks a portfolio of corridors that maximises the chosen connectivity measure without exceeding the budget. The default method is a path-based greedy search that adds whole connecting routes at a time; it has been checked against an exact integer program, which finds the provably best portfolio for small budgets.</p>
-    <h3>Limitations</h3>
-    <ul>
-      <li>Crossing and intersection stress is not modelled, so connectivity may be overstated where quiet streets meet busy roads.</li>
-      <li>LTS ratings reflect the data vintage and may not include recent changes.</li>
-      <li>Costs are illustrative planning-level figures, not engineering estimates.</li>
-      <li>This is not a safety certification; any project needs field review and public engagement.</li>
+    <h3>Keep in mind</h3>
+    <ul class="caveats">
+      <li>Crossing a busy road at an intersection isn't scored, so connections may look easier than they are.</li>
+      <li>Costs are planning-level averages from NJ and national sources, not Princeton bids.</li>
+      <li>Very recent projects (2025–26) may not be in the data yet.</li>
+      <li>Places count as connected if a comfortable street is within 150 m.</li>
     </ul>
-  </div>
+    <p class="muted small">Data: DVRPC Level of Traffic Stress network · OpenStreetMap contributors · 2020 U.S. Census · 2017 Princeton Bicycle Mobility Plan. CEE 420 Urban AI project, Princeton University (Diya Hundiwala, Vatsal Parikh).</p>
+    <div class="about-actions"><button class="btn primary" value="close">Got it</button></div>
+  </form>
 </dialog>
 </body>
 </html>

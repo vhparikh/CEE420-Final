@@ -6,7 +6,8 @@ budgets in km and in medium-cost dollars; all objectives; all strategies except 
 exact MILP) so the dashboard can be viewed from any browser without a backend. The
 front end detects static mode (window.PBO_STATIC) and serves API calls from these files.
 
-Usage:  python scripts/build_static_demo.py
+Usage:  python scripts/build_static_demo.py [--assets-only]
+        (--assets-only re-copies the front end and findings without recomputing scenarios)
 """
 import json
 import shutil
@@ -45,20 +46,16 @@ def compact_metrics(m):
 
 
 def main():
+    if "--assets-only" in sys.argv:
+        copy_assets()
+        print("copied front-end assets and findings into demo/")
+        return
     t0 = time.time()
     E = scenario.engine()
     if OUT.exists():
         shutil.rmtree(OUT)
     (OUT / "data").mkdir(parents=True)
-    # static assets
-    for f in (ROOT / "app" / "static").iterdir():
-        if f.is_file():
-            shutil.copy(f, OUT / f.name)
-    html = (OUT / "index.html").read_text()
-    html = html.replace("/static/", "./")
-    html = html.replace("<head>", "<head>\n  <script>window.PBO_STATIC = true;</script>", 1)
-    (OUT / "index.html").write_text(html)
-
+    (OUT / "data").mkdir(parents=True, exist_ok=True)
     meta = {
         "categories": destmod.CATEGORIES, "essential_categories": destmod.ESSENTIAL,
         "objectives": {k: v.to_dict() for k, v in acc.PRESET_OBJECTIVES.items()},
@@ -125,6 +122,7 @@ def main():
         r = E.run({"budget": 0, "budget_unit": "km", "objective": obj}, set_current=False, detail=False)
         base[obj] = {"metrics_before": compact_metrics(r["metrics_before"]), "objective_label": r["objective_label"]}
     write_split(OUT / "data", detail, summary, base)
+    copy_assets()
     sizes = {f.name: f.stat().st_size for f in (OUT / "data").iterdir()}
     print(f"built {n} scenarios in {time.time()-t0:.0f}s; sizes (MB):",
           {k: round(v / 1e6, 2) for k, v in sizes.items()})
@@ -143,6 +141,51 @@ def write_split(data_dir, detail, summary, base):
     (data_dir / "base.json").write_text(json.dumps(
         {"base": base, "strategy_labels": scenario.STRATEGIES, "unit_labels": scenario.UNIT_LABEL,
          "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}, separators=(",", ":")))
+
+
+def write_findings(data_dir):
+    """Compact study findings for the chat's study_findings tool (from results/experiments.json)."""
+    from pbo import assistant
+
+    ex = json.loads((ROOT / "results" / "experiments.json").read_text())
+    d = ex["assistant_digest"]
+    usd_tab = d["strategies"]["table"]["usd_medium"]
+    out = {
+        "summary": {**d["summary"], "note": "Percentages are shares of destination pairs connected by low-stress "
+                                            "(LTS 1-2) routes unless stated; 150 m last-block allowance."},
+        "strategies": {"metric": d["strategies"]["metric"], "budget_usd_rows": usd_tab,
+                       "key": "path_greedy=optimizer, milp=exact solver, master_plan=2017 plan corridors, "
+                              "shortest_gap=shortest gaps first, random=median of 100 random portfolios, "
+                              "myopic_greedy=one-corridor-at-a-time greedy"},
+        "robust": {"streets_selected_in_most_sensitivity_variants": d["robust_corridors"],
+                   "variants": [v for v in d["sensitivity"] if v["unit"].startswith("usd")],
+                   "note": "Values are the share of sensitivity variants (access radius, LTS threshold, inferred "
+                           "LTS, service roads, parks, unit costs, curb-separated lanes) that select the street."},
+        "trip_length": {**d["detour"], "note": "Detour-capped = low-stress route no longer than max(1.5x the shortest "
+                                               "route, shortest + 400 m). Under this stricter test the optimizer's "
+                                               "advantage over the 2017 plan mostly disappears."},
+        "fairness": {"rows": [{k: r[k] for k in ("label", "km", "residents_newly_with_essential_access",
+                                                 "eval_all_destinations", "eval_essential_services",
+                                                 "eval_schools", "eval_underserved_essential")} for r in d["fairness"]],
+                     "note": "Each row optimizes one priority at $500,000 and is scored on every metric (0-1)."},
+        "method": {"text": " ".join(assistant.METHODOLOGY[k] for k in ("overview", "lts", "connectivity_metric",
+                                                                     "candidates", "optimization"))},
+        "costs": {"text": assistant.METHODOLOGY["costs"]},
+        "limitations": {"text": assistant.METHODOLOGY["limitations"]},
+        "data": {"text": assistant.METHODOLOGY["data_sources"]},
+    }
+    (data_dir / "findings.json").write_text(json.dumps(out, separators=(",", ":"), default=str))
+
+
+def copy_assets():
+    for f in (ROOT / "app" / "static").iterdir():
+        if f.is_file():
+            shutil.copy(f, OUT / f.name)
+    html = (OUT / "index.html").read_text()
+    html = html.replace("/static/", "./")
+    html = html.replace("<head>", "<head>\n  <script>window.PBO_STATIC = true;</script>", 1)
+    (OUT / "index.html").write_text(html)
+    write_findings(OUT / "data")
 
 
 def write_comp_pop(E):

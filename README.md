@@ -17,9 +17,11 @@ assistant that runs the same analysis engine.
 > estimate, or safety certification. See [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 
 ## Try it
-- **Static demo (no server needed):** https://claude.ai/artifact/8V1gwkDWFHCyK4LTdoMcKK. It is private to the
-  owner until shared from its Share menu. It holds about 1,650 precomputed scenarios. The same files are in
-  `demo/`; to serve them locally, run `python -m http.server` inside `demo/`.
+- **Hosted version (no setup needed):** https://claude.ai/artifact/8V1gwkDWFHCyK4LTdoMcKK
+  - It is private to the owner until shared from its Share menu.
+  - It uses precomputed scenarios (budgets in $50K steps up to $2M).
+  - Its AI chat runs on the viewer's own Claude account and asks for permission the first time.
+  - The same files are in `demo/`.
 - **Full app** (any budget or setting, the exact solver, the AI planning assistant): see the quick start below.
 
 ## Quick start: run the dashboard on your laptop
@@ -51,23 +53,15 @@ uvicorn app.server:app --port 8000
 ```
 
 ### Using the dashboard
-- **Left panel:**
-  - Set the budget in km of upgrades or in dollars, choosing a low, medium or high cost scenario.
-  - Pick a planning objective: all destinations, schools, essential services, residential access, or
-    underserved residents.
-  - Pick a strategy: the optimizer, the 2017 plan, shortest gaps, random, or single-corridor greedy.
-  - Results update automatically.
-- **Map:**
-  - Green streets are low-stress, red/orange are high-stress, and blue dashed lines are the recommended upgrades.
-  - Click any street or destination for details, including why a corridor was recommended.
-  - "Show after upgrades" and the "Low-stress islands" layer show how the upgrades merge disconnected islands.
-- **Right panel:**
-  - The headline connectivity change and the ranked list of projects. Click a project to zoom to it.
-  - A comparison of strategies and access by destination type.
-- **AI planning assistant:** ask in plain English, for example "If Princeton had $500,000, which streets should
-  it prioritize?" or "What happens if we prioritize schools?". The assistant runs the same engine, and any
-  scenario it runs appears on the map.
-- **"Methodology & data"** (top right) explains the data, the method and its limitations in plain language.
+1. **Budget:** drag the slider or tap $250K / $500K / $1M / $2M.
+2. **Priority:** All key places, Schools, Daily needs, or Underserved areas.
+3. **Result:** the share of trips possible on comfortable streets, today versus with the upgrades.
+4. **Where to build:** the ranked projects. Click one to zoom to it on the map; the numbered pins match the list.
+5. **Same budget, other approaches:** the optimizer compared with the 2017 bike plan, shortest gaps first and
+   random picks.
+6. **Ask AI:** ask in plain English, for example "What if we had $1 million and focused on schools?". The
+   assistant changes the plan for you and the map updates.
+7. The **Today / With upgrades** switch on the map, and **How this works** at the top right.
 
 To regenerate the results and figures, follow "Reproduce everything" below.
 
@@ -179,7 +173,8 @@ python scripts/run_experiments.py
 python scripts/make_results_summary.py
 ```
 
-7. Run the tests:
+7. Run the tests. Optional end-to-end browser tests are in `tests/e2e/`: `hosted_chat_test.js` drives the hosted
+   page's AI chat through `hosted_harness.py`, and `live_app_test.js` drives the local server app.
 
 ```bash
 python -m pytest -q

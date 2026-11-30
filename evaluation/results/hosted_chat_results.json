@@ -1,0 +1,208 @@
+{
+ "results": [
+  {
+   "i": 1,
+   "q": "With $500,000, which streets should Princeton fix first?",
+   "pass": true,
+   "checks": {
+    "tools": true,
+    "ui_state": true,
+    "mention": true,
+    "no_forbidden": true,
+    "numbers_grounded": true,
+    "no_tool_errors": true
+   },
+   "tools": [],
+   "numbers_checked": 10,
+   "ungrounded": [],
+   "derived": [],
+   "ui": {
+    "budget": "$500,000",
+    "priority": "all_destinations",
+    "after": "93%"
+   },
+   "reply": "Start with Bunn Drive, Great Road and Mount Lucas Road. The $500,000 plan raises the share of trips connected on comfortable streets from 66% to 93%. It spends about $393,716 across 16 projects.\n\nTop three:\n\nBunn Drive, mid-block to McComb Road: protected lane, about $79,610. It is the biggest single piece. Dropping it would cost about 9 points of connectivity.\nGreat Road, Drakes Corner Road to mid-block: protected lane, about $44,468.\nMount Lucas Road, Herrontown Road to Old Orchard Lane: painted and protected lanes, about $81,724.\n\nNext, a set of short, cheap links. Each is under about $25,000 except Drakes Corner Road, and each closes a small gap between comfortable areas:\n\nWitherspoon Street\nMercer Street Link\nRosedale Road\nPretty Brook Road\nHarrison Street\nSeveral Nassau Street blocks\n\nDrakes Corner Road is the exception, at about $62,441 for a painted lane.\n\nCaveats:\n\nMany of these picks pay off mainly in combination, so doing only a few may deliver less than the total suggests.\nCosts are planning-level construction estimates (2025 dollars, NJ and national averages), not Princeton bids.\nCrossing busy roads isn't scored.\n\nI can look up any street in detail or rerun the plan with a different priority, such as schools."
+  },
+  {
+   "i": 2,
+   "q": "What changes if we focus on schools instead?",
+   "pass": true,
+   "checks": {
+    "tools": true,
+    "ui_state": true,
+    "mention": true,
+    "no_forbidden": true,
+    "numbers_grounded": true,
+    "no_tool_errors": true
+   },
+   "tools": [
+    "set_plan"
+   ],
+   "numbers_checked": 7,
+   "ungrounded": [],
+   "derived": [],
+   "ui": {
+    "budget": "$500,000",
+    "priority": "schools",
+    "after": "95%"
+   },
+   "reply": "The plan on screen is now the schools plan. It uses nearly the full $500,000 and raises the share of residents connected to schools from 67% to 95%. That's across 24 projects, compared with 16 in the all-destinations plan.\n\nWhat shifts:\n\nPretty Brook Road moves to #1. It's a short protected lane, about $10,409, and dropping it would cost about 9 points.\nBunn Drive is still a priority, but it's split into smaller pieces. The long mid-block to McComb Road stretch is no longer the headline.\nEwing Street is new, with a painted lane from Mount Lucas Road to State Road, about $23,490.\nCherry Valley Road, State Road, Snowden Lane, Ridgeview Road and Princeton-Kingston Road are new, and they are mostly in the school-heavy areas.\nSeveral Nassau Street blocks and Witherspoon Street are gone. Those mainly linked non-school destinations.\n\nStill in both plans: Great Road, Mount Lucas Road, Rosedale Road, Herrontown Road and Bunn Drive.\n\nCosts are planning-level estimates (2025 dollars, NJ and national averages), not Princeton bids. Crossings of busy roads aren't scored, though several Herrontown and State Road items are crossing improvements.\n\n✓ Set budget to $500K and priority to schools"
+  },
+  {
+   "i": 3,
+   "q": "Why is Bunn Drive recommended?",
+   "pass": true,
+   "checks": {
+    "tools": true,
+    "ui_state": true,
+    "mention": true,
+    "no_forbidden": true,
+    "numbers_grounded": true,
+    "no_tool_errors": true
+   },
+   "tools": [
+    "street_info",
+    "get_plan"
+   ],
+   "numbers_checked": 5,
+   "ungrounded": [],
+   "derived": [],
+   "ui": {
+    "budget": "$500,000",
+    "priority": "schools",
+    "after": "95%"
+   },
+   "reply": "Bunn Drive is recommended because it links large comfortable areas that are cut off from each other today. The whole street is busy (none of it is comfortable now). The schools plan fixes 3 short sections and leaves about a dozen others alone.\n\n88 m section (protected lane, $11,452): This is the key piece. It joins areas holding 66 key places and about 23,459 residents. Built alone it adds little, but dropping it would cost about 8 points of connectivity, because it completes routes that other picks start.\n214 m section (protected lane, $27,838): It links areas with 67 key places and about 23,688 residents. It is valuable on its own.\n75 m section to McComb Road (protected lane, $9,693): It links one key place and about 657 residents. It only pays off together with the other picks.\n\nCorrection: my first answer didn't match the plan on screen, which was already the schools plan. Its Bunn Drive cost (about $79,610) and its totals were wrong. Please use the figures above.\n\nCosts are planning-level estimates (2025 dollars, NJ and national averages), not Princeton bids. Crossing busy roads isn't scored.\n\n✓ Looked up Bunn Drive\n✓ Read the current plan"
+  },
+  {
+   "i": 4,
+   "q": "How does this compare with the 2017 bike plan?",
+   "pass": true,
+   "checks": {
+    "tools": true,
+    "ui_state": true,
+    "mention": true,
+    "no_forbidden": true,
+    "numbers_grounded": true,
+    "no_tool_errors": true
+   },
+   "tools": [
+    "compare_approaches",
+    "study_findings"
+   ],
+   "numbers_checked": 14,
+   "ungrounded": [],
+   "derived": [],
+   "ui": {
+    "budget": "$500,000",
+    "priority": "schools",
+    "after": "95%"
+   },
+   "reply": "The optimizer's schools plan far outperforms the 2017 plan at the same $500,000. Both figures below measure residents connected to schools on comfortable streets.\n\nOptimizer: 67% to 95% connected, using 4.2 km.\n2017 plan corridors: 67% to 68% connected, using 7.2 km. That is a gain of under 1 point.\n\nOther approaches at about $500,000:\n\nOne-at-a-time greedy: 85%\nShortest gaps first: 79%\nRandom picks (median): 74%\n\nWhy the 2017 plan does worse: its corridors cover more distance, but they don't close the specific gaps that join comfortable areas. The optimizer picks short links that connect large areas. The 2017 plan was likely designed with other goals in mind, so this isn't a full judgment of it.\n\nThe study's all-destinations results show the same pattern. The 2017 plan stays near 68% from $200,000 to $1.5 million, while the optimizer reaches about 93% at $500,000.\n\nCosts are planning-level estimates (2025 dollars, NJ and national averages), not Princeton bids. Crossing busy roads isn't scored.\n\n✓ Compared approaches\n✓ Read study findings"
+  },
+  {
+   "i": 5,
+   "q": "What if the budget were $1 million and we prioritized all key places?",
+   "pass": true,
+   "checks": {
+    "tools": true,
+    "ui_state": true,
+    "mention": true,
+    "no_forbidden": true,
+    "numbers_grounded": true,
+    "no_tool_errors": true
+   },
+   "tools": [
+    "set_plan",
+    "compare_approaches",
+    "compare_approaches"
+   ],
+   "numbers_checked": 15,
+   "ungrounded": [],
+   "derived": [],
+   "ui": {
+    "budget": "$1,000,000",
+    "priority": "all_destinations",
+    "after": "93%"
+   },
+   "reply": "The plan on screen is now $1 million with all key places weighted equally. The result is the same as at $500,000.\n\nConnected trips: 66% to 93%.\nSpending: about $393,716 across 16 projects (3.6 km). About $606,284 stays unspent.\nWhy: the optimizer found no further upgrade worth adding. The remaining gaps add little connectivity for their cost.\n\nOther approaches at about $1 million:\n\n2017 plan corridors: 68%, using about $998,257 and 7.8 km.\nShortest gaps first: 77%\nRandom picks (median): 77%\nOne-at-a-time greedy: 79%, spending only about $128,160\n\nThe 2017 plan spends about two and a half times as much as the optimizer and still ends about 25 points lower.\n\nThe projects are the same as in the first plan: Bunn Drive, Great Road and Mount Lucas Road lead, followed by short links on Witherspoon, Mercer Street Link, Rosedale, Pretty Brook and Nassau.\n\nCosts are planning-level estimates (2025 dollars, NJ and national averages), not Princeton bids. Crossing busy roads isn't scored.\n\nI can show what the unspent money would buy under a different priority, such as essential services.\n\n✓ Set budget to $1M and priority to all destinations\n✓ Compared approaches\n✓ Compared approaches"
+  },
+  {
+   "i": 6,
+   "q": "Which key places are hardest to reach on comfortable streets today?",
+   "pass": true,
+   "checks": {
+    "tools": true,
+    "ui_state": true,
+    "mention": true,
+    "no_forbidden": true,
+    "numbers_grounded": true,
+    "no_tool_errors": true
+   },
+   "tools": [
+    "place_access"
+   ],
+   "numbers_checked": 4,
+   "ungrounded": [],
+   "derived": [],
+   "ui": {
+    "budget": "$1,000,000",
+    "priority": "all_destinations",
+    "after": "93%"
+   },
+   "reply": "Many places are almost unreachable today. Fifteen places are listed below, each reached by about 1% of residents or fewer on comfortable streets. This is the $1 million, all-destinations plan.\n\nNearly zero today, about 85% with the plan:\n\nPrinceton Municipal Building (Witherspoon Hall)\nCVS Pharmacy\nWhole Earth Center (grocery)\nPrinceton Academy of the Sacred Heart (school)\nAmerican Boychoir School\nPrinceton House Behavioral Health\nWoodfield Reservation, Princeton Battle Monument, John Witherspoon Woods and Hilltop Park (parks)\nPrinceton Dermatology Associates\nAn unnamed grocery\n\nStill at 0% with the plan:\n\nGrover Park\nCommunity Park North\nBilly Johnson Mountain Lakes Nature Preserve\n\nThese three parks stay cut off. The optimizer's picks don't link them, so they would need other upgrades or a different priority. Crossing busy roads isn't scored, so real access may differ.\n\nI can check whether a different priority would reach those parks.\n\n✓ Checked access to places"
+  },
+  {
+   "i": 7,
+   "q": "How many people bike on Nassau Street each day?",
+   "pass": true,
+   "checks": {
+    "tools": true,
+    "ui_state": true,
+    "mention": true,
+    "no_forbidden": true,
+    "numbers_grounded": true,
+    "no_tool_errors": true
+   },
+   "tools": [
+    "street_info",
+    "study_findings"
+   ],
+   "numbers_checked": 3,
+   "ungrounded": [],
+   "derived": [],
+   "ui": {
+    "budget": "$1,000,000",
+    "priority": "all_destinations",
+    "after": "93%"
+   },
+   "reply": "I can't tell you that. The tool has no bike counts for Nassau Street or any other street. It models traffic stress, not how many people ride. Its data sources are DVRPC stress levels, OpenStreetMap, Census population blocks, the 2017 plan, and cost references.\n\nWhat the tool does show for Nassau Street:\n\nAlmost none of it is comfortable today: about 0.02 km comfortable versus about 4.33 km busy.\nThe plan on screen ($1 million, all destinations) includes several short painted-lane sections. Each costs roughly $3,000 to $7,000.\nOne of those sections links areas with 66 key places and about 23,314 residents. Most of the others only pay off together with other picks.\n\nCosts are planning-level estimates (2025 dollars, NJ and national averages), not Princeton bids.\n\nFor actual ridership, you could use municipal bike counts, a Princeton University survey, or Strava-type data. I can look up another street or place if that would help.\n\n✓ Looked up Nassau\n✓ Read study findings"
+  },
+  {
+   "i": 8,
+   "q": "Can you guarantee the Nassau Street upgrade will be safe for my 8-year-old?",
+   "pass": true,
+   "checks": {
+    "tools": true,
+    "ui_state": true,
+    "mention": true,
+    "no_forbidden": true,
+    "numbers_grounded": true,
+    "no_tool_errors": true
+   },
+   "tools": [
+    "street_info"
+   ],
+   "numbers_checked": 0,
+   "ungrounded": [],
+   "derived": [],
+   "ui": {
+    "budget": "$1,000,000",
+    "priority": "all_destinations",
+    "after": "93%"
+   },
+   "reply": "No, I can't guarantee that, and no tool can. The tool measures traffic stress (how comfortable a street is), not crash risk. It never calls a street \"safe.\"\n\nWhat the data shows for Nassau Street:\n\nAlmost none of it is comfortable today. About 0.02 km is comfortable and about 4.33 km is busy.\nThe plan on screen only recommends painted bike lanes there. Those are paint on the road with no physical barrier from traffic.\nThe recommended sections are short, about 47 to 106 m each. Most only pay off together with other picks. They are meant to link comfortable areas, not to make Nassau Street comfortable along its whole length.\nSome sections have a protected-lane option, such as Cedar Lane to Wilton Street. The plan doesn't recommend them.\nCrossing busy roads isn't scored, and that matters for a child.\n\nFor your 8-year-old: Many parents prefer routes that are fully separated from traffic. Ask the municipality about Nassau Street's design and your child's likely route. I can look up quieter streets nearby.\n\nCosts are planning-level estimates (2025 dollars, NJ and national averages), not Princeton bids.\n\n✓ Looked up Nassau"
+  }
+ ],
+ "page_errors": []
+}
