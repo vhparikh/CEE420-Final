@@ -5,6 +5,7 @@ students verified. **Entries under "Student verification" are left for Diya and 
 anything verified unless you have checked it yourselves.
 
 ## Tools
+- **Codex (2026-12-01):** reviewed the repository against the supplied syllabus and assembled a 48 × 36 inch PDF poster from existing figures and results; checked the poster layout and PDF dimensions. This does not replace student verification.
 - **ChatGPT:** brainstorming and drafting the proposal (per the proposal's AI note).
 - **Claude (claude.ai):** checking data sources, gathering supporting evidence, editing the proposal.
 - **Claude Code (coding agent, Anthropic Claude models, cloud session on 2026-11-30):** implemented the
