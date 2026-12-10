@@ -16,12 +16,21 @@ assistant that runs the same analysis engine.
 > Exploratory planning scenarios based on public data and a simplified LTS model. Not an engineering study, cost
 > estimate, or safety certification. See [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 
+## Course deliverables
+| Deliverable | Where |
+|---|---|
+| Final report (to the Municipality of Princeton) | Submitted on Canvas; every number in it comes from [`results/RESULTS.md`](results/RESULTS.md) |
+| Poster | [`poster/princeton_bike_network_poster.pdf`](poster/princeton_bike_network_poster.pdf) |
+| Reproducibility package | This repository; see [Reproduce everything](#reproduce-everything) |
+| AI usage | [`docs/AI_USAGE.md`](docs/AI_USAGE.md) |
+
+**Five-minute check:** install the dependencies (step 2 of the quick start), run `python -m pytest -q` (48 tests,
+about 30 s), then start the dashboard with `uvicorn app.server:app --port 8000`.
+
 ## Try it
-- **Hosted version (no setup needed):** https://claude.ai/artifact/8V1gwkDWFHCyK4LTdoMcKK
-  - It is private to the owner until shared from its Share menu.
-  - It uses precomputed scenarios (budgets in $50K steps up to $2M).
-  - Its AI chat runs on the viewer's own Claude account and asks for permission the first time.
-  - The same files are in `demo/`.
+- **Static demo, nothing to install:** run `python3 -m http.server 8001 --directory demo` and open
+  http://localhost:8001. It uses precomputed scenarios (budgets in $50K steps up to $2M). Its AI chat works only
+  inside the hosted Claude artifact version, which is private to its owner.
 - **Full app** (any budget or setting, the exact solver, the AI planning assistant): see the quick start below.
 
 ## Quick start: run the dashboard on your laptop
@@ -173,7 +182,7 @@ python scripts/run_experiments.py
 python scripts/make_results_summary.py
 ```
 
-7. Run the tests. Optional end-to-end browser tests are in `tests/e2e/`: `hosted_chat_test.js` drives the hosted
+7. Run the tests (48 tests, about 30 s). Optional end-to-end browser tests are in `tests/e2e/`: `hosted_chat_test.js` drives the hosted
    page's AI chat through `hosted_harness.py`, and `live_app_test.js` drives the local server app.
 
 ```bash
@@ -211,7 +220,7 @@ attributes derived from DVRPC's LTS network.
 ## Method in one paragraph
 The network uses OpenStreetMap topology, with DVRPC's published LTS conflated onto matched roads, DVRPC's own rule
 table applied to roads DVRPC lacks, and off-street paths at LTS 1. Eighty-one key destinations (OSM) and 327
-census blocks (30,681 residents) are snapped to the network with a 150 m last-block allowance. Connectivity is the
+census blocks (30,681 residents, 30,617 of them in the modelled analysis) are snapped to the network with a 150 m last-block allowance. Connectivity is the
 share of destination pairs (or resident–destination pairs) whose access points lie in the same low-stress island.
 Candidate projects are 573 high-stress street corridors in Princeton. Each gets the least intensive facility that
 reaches LTS 2 under DVRPC's table, with illustrative 2025 unit costs. Because an upgrade merges the islands it
