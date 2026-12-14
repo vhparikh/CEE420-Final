@@ -58,16 +58,6 @@ students verified.
 | Sample of the 2017 plan extraction compared with Maps 7 and 8 | Diya | 2026-12-14 | I confirmed a few including BMP17-011, BMP17-045, and BMP17-060, and they seemed to match up. |
 | Cost sources and units in `docs/COSTS.md` reviewed | Diya | 2026-12-14 | Based on my limited knowledge about economics and urban studies, the data in this file seemed reasonable to me. I appreciated that it had the sources listed, but I noticed that the actual URLs were excluded. I prompted my coding agent to retrive the actual URLs and insert them because I think that would be useful for future reference.|
 | Poster and demo access inspected | Diya | 2026-12-14 | The poster was submitted and we iterated on it outside this repo. Therefore, I removed any poster artifacts from this repo; the one we submitted on Canvas and presented in person is the final one. In terms of demo access, I made sure this repo was public so someone can set it up and run an instance of it. |
-| LTS classifications and network connections spot-checked | Vatsal | 2026-12-14 | |
-| Destination and origin attachments inspected | Vatsal | 2026-12-14 | |
-| Selected headline results and portfolio costs recalculated | Vatsal | 2026-12-14 | |
-| Dashboard interactions tested | Vatsal | 2026-12-14 | |
-| AI assistant answers checked against their tool outputs | Vatsal | 2026-12-14 | |
-| Local-context claims in `docs/LOCAL_CONTEXT.md` checked against cited sources | Diya | 2026-12-14 | |
-| Recommended project locations checked against dated imagery and municipal updates | Diya | 2026-12-14 | |
-| Sample of the 2017 plan extraction compared with Maps 7 and 8 | Diya | 2026-12-14 | |
-| Cost sources and units in `docs/COSTS.md` reviewed | Diya | 2026-12-14 | |
-| Poster and demo access inspected | Diya | 2026-12-14 | |
 | LTS classifications and network connections spot-checked | Vatsal | 2026-12-14 | Checked specific segments like Bunn Dr, Great Rd, and Mount Lucas Rd against Street View |
 | Destination and origin attachments inspected | Vatsal | 2026-12-14 | Found the 64 residents off the bike-legal network |
 | Selected headline results and portfolio costs recalculated | Vatsal | 2026-12-14 | 66.2% → 92.7% and $393,716 spend match `results/RESULTS.md`; costs re-summed from the project table |
