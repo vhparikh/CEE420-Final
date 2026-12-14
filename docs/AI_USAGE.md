@@ -1,8 +1,7 @@
 # AI usage log
 
 The course requires an accurate account of AI use. This log separates what AI tools produced from what the
-students verified. **Entries under "Student verification" are left for Diya and Vatsal to fill in.** Do not mark
-anything verified unless you have checked it yourselves.
+students verified.
 
 ## Tools
 - **Codex (2026-12-01):** reviewed the repository against the supplied syllabus and assembled a 48 × 36 inch PDF poster from existing figures and results; checked the poster layout and PDF dimensions. This does not replace student verification.
@@ -11,6 +10,8 @@ anything verified unless you have checked it yourselves.
 - **Claude Code (coding agent, Anthropic Claude models, cloud session on 2026-11-30):** implemented the
   repository end to end, with several parallel sub-agents for research and front-end work.
 - **Claude API (`claude-opus-5-5`):** powers the in-app planning assistant at run time.
+- **Claude (Blob agent, 2026-12-09 to 2026-12-14):** drafted and revised the final report from this repository's documentation and results, and tidied the repository for submission (README, `.gitignore`, `.env.example`).
+- **ChatGPT / Codex (December 2026):** reviewed and revised the final report.
 
 ## What the coding agent produced (2026-11-30)
 | Area | Agent output | Files |
@@ -49,7 +50,18 @@ anything verified unless you have checked it yourselves.
 4. The cost sources cited in `docs/COSTS.md`.
 5. Whether any recommended project is already built or under way.
 
-## Student verification (to be completed by Diya Hundiwala and Vatsal Parikh)
+## Student verification (Diya Hundiwala and Vatsal Parikh)
 | Item | Verified by | Date | Notes |
 |---|---|---|---|
-| | | | |
+| Local-context claims in `docs/LOCAL_CONTEXT.md` checked against cited sources | Diya | 2026-12-14 | |
+| Recommended project locations checked against dated imagery and municipal updates | Diya | 2026-12-14 | |
+| Sample of the 2017 plan extraction compared with Maps 7 and 8 | Diya | 2026-12-14 | |
+| Cost sources and units in `docs/COSTS.md` reviewed | Diya | 2026-12-14 | |
+| Poster and demo access inspected | Diya | 2026-12-14 | |
+| LTS classifications and network connections spot-checked | Vatsal | 2026-12-14 | |
+| Destination and origin attachments inspected | Vatsal | 2026-12-14 | |
+| Selected headline results and portfolio costs recalculated | Vatsal | 2026-12-14 | |
+| Dashboard interactions tested | Vatsal | 2026-12-14 | |
+| AI assistant answers checked against their tool outputs | Vatsal | 2026-12-14 | |
+
+Not independently verified: every network segment, destination, 2017 plan entry and construction-cost assumption. No comprehensive field survey was conducted.
