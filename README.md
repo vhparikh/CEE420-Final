@@ -20,7 +20,6 @@ assistant that runs the same analysis engine.
 | Deliverable | Where |
 |---|---|
 | Final report (to the Municipality of Princeton) | Submitted on Canvas; every number in it comes from [`results/RESULTS.md`](results/RESULTS.md) |
-| Poster | [`poster/princeton_bike_network_poster.pdf`](poster/princeton_bike_network_poster.pdf) |
 | Reproducibility package | This repository; see [Reproduce everything](#reproduce-everything) |
 | AI usage | [`docs/AI_USAGE.md`](docs/AI_USAGE.md) |
 

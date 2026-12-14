@@ -37,6 +37,25 @@ Reference year: **2025 USD**. Sources accessed 2026-11-30.
 
 ## 3. Source figures (as published)
 
+### Source links
+
+The keys below match the source table and [`config/costs.yaml`](../config/costs.yaml), which also records which sources support each intervention. Page references in the source table identify the relevant cost figures. These links document the existing inputs; adding them does not change the cost assumptions or constitute a new verification of the sources.
+
+| Key | Source link |
+|---|---|
+| `bushell_2013` | [UNC HSRC / FHWA: Costs for Pedestrian and Bicyclist Infrastructure Improvements — Summary of Study (2013)](https://www.pedbikeinfo.org/downloads/Countermeasure_Costs_Summary_Oct2013.pdf). This is the summary used here; the full report was not accessible during the original research. |
+| `mndot_d1_2019` | [MnDOT District 1 Bicycle Plan (March 2019)](https://www.dot.state.mn.us/bike/documents/planning-research/district-1-bicycle-plan.pdf) |
+| `princeton_bmp_2017` | [Princeton Bicycle Mobility Plan (2017)](https://www.princetonnj.gov/DocumentCenter/View/1695/2017-Princeton-Bicycle-Mobility-Plan-PDF), Table 6.2, printed p. 90 (PDF p. 98) |
+| `vdot_treatments` | [Virginia DOT: Bicycle and pedestrian treatments](https://www.vdot.virginia.gov/doing-business/technical-guidance-and-support/transportation-and-mobility-planning/bicycle-and-pedestrian-accommodations/bicycle-and-pedestrian-treatments/) |
+| `njdot_ta_2024` | [NJDOT Transportation Alternatives: Design Treatment Typical Costs, revised 2024](https://www.saferoutesnj.org/wp-content/uploads/2024/11/Design-Treatment-Typical-Costs-revised-2024.pdf) |
+| `njdot_ta_2026` | [NJDOT Transportation Alternatives: Cost Estimate Guidelines, revised August 2026](https://www.saferoutesnj.org/wp-content/uploads/TA-Design-Treatment-Typical-Costs-Guidelines-Revised-August-2026.pdf) |
+| `san_antonio_2025` | [San Antonio Bike Network Plan (2025), Appendix F: Cost Estimation Report](https://www.sa.gov/files/assets/main/v/1/transportation/documents/san-antonio-bike-plan-2025/appendix-f-cost-estimation.pdf) |
+| `princeton_cherry_hill_sup` | [NJDOT FY2023 Bikeway Grant Awards](https://www.nj.gov/transportation/contribute/business/localaid/documents/FY23BikewayGrants.pdf) (grant amount); [Town Topics, January 4, 2023](https://www.towntopics.com/?p=67184) (project extent). The 485 m length is our own network measurement. |
+| `nhcci` | [U.S. DOT: NHCCI quarterly data (CSV, resource `r94d-n4f9`)](https://data.transportation.gov/resource/r94d-n4f9.csv) |
+| `cpi_u` | [FRED: CPI-U, all items, U.S. city average, not seasonally adjusted (`CPIAUCNS`)](https://fred.stlouisfed.org/series/CPIAUCNS), published by the U.S. Bureau of Labor Statistics |
+
+### Published figures
+
 | Key | Source | Dollar year | Facility | Published value | Unit | Reference |
 |---|---|---|---|---|---|---|
 | bushell_2013 | Bushell, Poole, Rodriguez & Zegeer (2013), *Costs for Pedestrian and Bicyclist Infrastructure Improvements*, UNC HSRC for FHWA. Summary of Study | 2012 | Bicycle lane | median $89,470; avg $133,170; min $5,360; max $536,680 (6 sources / 6 obs) | mile | Summary table, p. 2 |
