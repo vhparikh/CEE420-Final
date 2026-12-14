@@ -63,5 +63,15 @@ students verified.
 | Selected headline results and portfolio costs recalculated | Vatsal | 2026-12-14 | |
 | Dashboard interactions tested | Vatsal | 2026-12-14 | |
 | AI assistant answers checked against their tool outputs | Vatsal | 2026-12-14 | |
+| Local-context claims in `docs/LOCAL_CONTEXT.md` checked against cited sources | Diya | 2026-12-14 | |
+| Recommended project locations checked against dated imagery and municipal updates | Diya | 2026-12-14 | |
+| Sample of the 2017 plan extraction compared with Maps 7 and 8 | Diya | 2026-12-14 | |
+| Cost sources and units in `docs/COSTS.md` reviewed | Diya | 2026-12-14 | |
+| Poster and demo access inspected | Diya | 2026-12-14 | |
+| LTS classifications and network connections spot-checked | Vatsal | 2026-12-14 | Checked specific segments like Bunn Dr, Great Rd, and Mount Lucas Rd against Street View |
+| Destination and origin attachments inspected | Vatsal | 2026-12-14 | Found the 64 residents off the bike-legal network |
+| Selected headline results and portfolio costs recalculated | Vatsal | 2026-12-14 | 66.2% → 92.7% and $393,716 spend match `results/RESULTS.md`; costs re-summed from the project table |
+| Dashboard interactions tested | Vatsal | 2026-12-14 | Budget slider, priorities, project list and map toggle work locally; numbers match `RESULTS.md` |
+| AI assistant answers checked against their tool outputs | Vatsal | 2026-12-14 | Reported numbers matched tool outputs |
 
 Not independently verified: every network segment, destination, 2017 plan entry and construction-cost assumption. No comprehensive field survey was conducted.
